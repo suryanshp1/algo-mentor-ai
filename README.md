@@ -10,6 +10,8 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/suryanshp1/algo-mentor-ai/graphs/commit-activity)
 
+![AlgoMentor AI Homepage](assets/homepage.png)
+
 ---
 
 ## 📖 Table of Contents
