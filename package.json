@@ -1,0 +1,39 @@
+{
+  "name": "algo-mentor-ai",
+  "version": "1.0.0",
+  "description": "AI-powered DSA Tutor, Visualizer & Coding Playground",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=frontend\" \"npm run dev --workspace=backend\"",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:backend": "npm run dev --workspace=backend",
+    "build": "npm run build --workspace=frontend && npm run build --workspace=backend",
+    "test": "npm run test --workspaces",
+    "clean": "rm -rf **/node_modules **/dist **/.vite",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "keywords": [
+    "dsa",
+    "algorithms",
+    "data-structures",
+    "ai-tutor",
+    "leetcode",
+    "neetcode",
+    "coding-interview"
+  ],
+  "author": "AlgoMentor Team",
+  "license": "MIT"
+}
