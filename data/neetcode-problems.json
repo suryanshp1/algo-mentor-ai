@@ -1,1611 +1,1212 @@
 [
-    {
-        "id": "two-sum",
-        "title": "Two Sum",
-        "slug": "two-sum",
-        "difficulty": "Easy",
-        "pattern": "Arrays & Hashing",
-        "description": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice.\n\nYou can return the answer in any order.",
-        "constraints": "- 2 <= nums.length <= 10^4\n- -10^9 <= nums[i] <= 10^9\n- -10^9 <= target <= 10^9\n- Only one valid answer exists.",
-        "examples": [
-            {
-                "input": "nums = [2,7,11,15], target = 9",
-                "output": "[0,1]",
-                "explanation": "Because nums[0] + nums[1] == 9, we return [0, 1]."
-            },
-            {
-                "input": "nums = [3,2,4], target = 6",
-                "output": "[1,2]"
-            }
-        ],
-        "hints": [
-            "Use a hash map to store numbers you've seen",
-            "For each number, check if target - number exists in the map"
-        ],
-        "tags": [
-            "array",
-            "hash-table"
-        ]
-    },
-    {
-        "id": "best-time-to-buy-and-sell-stock",
-        "title": "Best Time to Buy and Sell Stock",
-        "slug": "best-time-to-buy-and-sell-stock",
-        "difficulty": "Easy",
-        "pattern": "Arrays & Hashing",
-        "description": "You are given an array prices where prices[i] is the price of a given stock on the ith day.\n\nYou want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock.\n\nReturn the maximum profit you can achieve from this transaction. If you cannot achieve any profit, return 0.",
-        "constraints": "- 1 <= prices.length <= 10^5\n- 0 <= prices[i] <= 10^4",
-        "examples": [
-            {
-                "input": "prices = [7,1,5,3,6,4]",
-                "output": "5",
-                "explanation": "Buy on day 2 (price = 1) and sell on day 5 (price = 6), profit = 6-1 = 5."
-            },
-            {
-                "input": "prices = [7,6,4,3,1]",
-                "output": "0",
-                "explanation": "No transactions are done and the max profit = 0."
-            }
-        ],
-        "hints": [
-            "Track the minimum price seen so far",
-            "Calculate profit at each day and update maximum"
-        ],
-        "tags": [
-            "array",
-            "dynamic-programming"
-        ]
-    },
-    {
-        "id": "contains-duplicate",
-        "title": "Contains Duplicate",
-        "slug": "contains-duplicate",
-        "difficulty": "Easy",
-        "pattern": "Arrays & Hashing",
-        "description": "Given an integer array nums, return true if any value appears at least twice in the array, and return false if every element is distinct.",
-        "constraints": "- 1 <= nums.length <= 10^5\n- -10^9 <= nums[i] <= 10^9",
-        "examples": [
-            {
-                "input": "nums = [1,2,3,1]",
-                "output": "true"
-            },
-            {
-                "input": "nums = [1,2,3,4]",
-                "output": "false"
-            }
-        ],
-        "hints": [
-            "Use a hash set to track seen numbers",
-            "Consider sorting as an alternative approach"
-        ],
-        "tags": [
-            "array",
-            "hash-table",
-            "sorting"
-        ]
-    },
-    {
-        "id": "valid-anagram",
-        "title": "Valid Anagram",
-        "slug": "valid-anagram",
-        "difficulty": "Easy",
-        "pattern": "Arrays & Hashing",
-        "description": "Given two strings s and t, return true if t is an anagram of s, and false otherwise.\n\nAn Anagram is a word or phrase formed by rearranging the letters of a different word or phrase, typically using all the original letters exactly once.",
-        "constraints": "- 1 <= s.length, t.length <= 5 * 10^4\n- s and t consist of lowercase English letters.",
-        "examples": [
-            {
-                "input": "s = \"anagram\", t = \"nagaram\"",
-                "output": "true"
-            },
-            {
-                "input": "s = \"rat\", t = \"car\"",
-                "output": "false"
-            }
-        ],
-        "hints": [
-            "Count character frequencies using a hash map",
-            "Sorting both strings is another valid approach"
-        ],
-        "tags": [
-            "hash-table",
-            "string",
-            "sorting"
-        ]
-    },
-    {
-        "id": "valid-parentheses",
-        "title": "Valid Parentheses",
-        "slug": "valid-parentheses",
-        "difficulty": "Easy",
-        "pattern": "Stack",
-        "description": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.\n\nAn input string is valid if:\n1. Open brackets must be closed by the same type of brackets.\n2. Open brackets must be closed in the correct order.\n3. Every close bracket has a corresponding open bracket of the same type.",
-        "constraints": "- 1 <= s.length <= 10^4\n- s consists of parentheses only '()[]{}'.",
-        "examples": [
-            {
-                "input": "s = \"()\"",
-                "output": "true"
-            },
-            {
-                "input": "s = \"()[]{}\"",
-                "output": "true"
-            },
-            {
-                "input": "s = \"(]\"",
-                "output": "false"
-            }
-        ],
-        "hints": [
-            "Use a stack to track opening brackets",
-            "When you see a closing bracket, check if it matches the top of the stack"
-        ],
-        "tags": [
-            "string",
-            "stack"
-        ]
-    },
-    {
-        "id": "merge-two-sorted-lists",
-        "title": "Merge Two Sorted Lists",
-        "slug": "merge-two-sorted-lists",
-        "difficulty": "Easy",
-        "pattern": "Linked Lists",
-        "description": "You are given the heads of two sorted linked lists list1 and list2.\n\nMerge the two lists into one sorted list. The list should be made by splicing together the nodes of the first two lists.\n\nReturn the head of the merged linked list.",
-        "constraints": "- The number of nodes in both lists is in the range [0, 50].\n- -100 <= Node.val <= 100\n- Both list1 and list2 are sorted in non-decreasing order.",
-        "examples": [
-            {
-                "input": "list1 = [1,2,4], list2 = [1,3,4]",
-                "output": "[1,1,2,3,4,4]"
-            },
-            {
-                "input": "list1 = [], list2 = []",
-                "output": "[]"
-            }
-        ],
-        "hints": [
-            "Use a dummy node to simplify edge cases",
-            "Compare values and attach the smaller node"
-        ],
-        "tags": [
-            "linked-list",
-            "recursion"
-        ]
-    },
-    {
-        "id": "reverse-linked-list",
-        "title": "Reverse Linked List",
-        "slug": "reverse-linked-list",
-        "difficulty": "Easy",
-        "pattern": "Linked Lists",
-        "description": "Given the head of a singly linked list, reverse the list, and return the reversed list.",
-        "constraints": "- The number of nodes in the list is the range [0, 5000].\n- -5000 <= Node.val <= 5000",
-        "examples": [
-            {
-                "input": "head = [1,2,3,4,5]",
-                "output": "[5,4,3,2,1]"
-            },
-            {
-                "input": "head = [1,2]",
-                "output": "[2,1]"
-            }
-        ],
-        "hints": [
-            "Track three pointers: previous, current, and next",
-            "Iteratively reverse the direction of each link"
-        ],
-        "tags": [
-            "linked-list",
-            "recursion"
-        ]
-    },
-    {
-        "id": "maximum-subarray",
-        "title": "Maximum Subarray",
-        "slug": "maximum-subarray",
-        "difficulty": "Medium",
-        "pattern": "Dynamic Programming",
-        "description": "Given an integer array nums, find the subarray with the largest sum, and return its sum.",
-        "constraints": "- 1 <= nums.length <= 10^5\n- -10^4 <= nums[i] <= 10^4",
-        "examples": [
-            {
-                "input": "nums = [-2,1,-3,4,-1,2,1,-5,4]",
-                "output": "6",
-                "explanation": "The subarray [4,-1,2,1] has the largest sum 6."
-            },
-            {
-                "input": "nums = [1]",
-                "output": "1"
-            }
-        ],
-        "hints": [
-            "Use Kadane's algorithm",
-            "Track current sum and maximum sum"
-        ],
-        "tags": [
-            "array",
-            "dynamic-programming",
-            "divide-and-conquer"
-        ]
-    },
-    {
-        "id": "climbing-stairs",
-        "title": "Climbing Stairs",
-        "slug": "climbing-stairs",
-        "difficulty": "Easy",
-        "pattern": "Dynamic Programming",
-        "description": "You are climbing a staircase. It takes n steps to reach the top.\n\nEach time you can either climb 1 or 2 steps. In how many distinct ways can you climb to the top?",
-        "constraints": "- 1 <= n <= 45",
-        "examples": [
-            {
-                "input": "n = 2",
-                "output": "2",
-                "explanation": "Two ways: 1+1, or 2"
-            },
-            {
-                "input": "n = 3",
-                "output": "3",
-                "explanation": "Three ways: 1+1+1, 1+2, or 2+1"
-            }
-        ],
-        "hints": [
-            "This is a Fibonacci sequence problem",
-            "Number of ways to step n = ways(n-1) + ways(n-2)"
-        ],
-        "tags": [
-            "math",
-            "dynamic-programming",
-            "memoization"
-        ]
-    },
-    {
-        "id": "binary-search",
-        "title": "Binary Search",
-        "slug": "binary-search",
-        "difficulty": "Easy",
-        "pattern": "Binary Search",
-        "description": "Given an array of integers nums which is sorted in ascending order, and an integer target, write a function to search target in nums. If target exists, then return its index. Otherwise, return -1.\n\nYou must write an algorithm with O(log n) runtime complexity.",
-        "constraints": "- 1 <= nums.length <= 10^4\n- -10^4 < nums[i], target < 10^4\n- All the integers in nums are unique.\n- nums is sorted in ascending order.",
-        "examples": [
-            {
-                "input": "nums = [-1,0,3,5,9,12], target = 9",
-                "output": "4",
-                "explanation": "9 exists in nums and its index is 4"
-            },
-            {
-                "input": "nums = [-1,0,3,5,9,12], target = 2",
-                "output": "-1",
-                "explanation": "2 does not exist in nums so return -1"
-            }
-        ],
-        "hints": [
-            "Use two pointers: left and right",
-            "Calculate mid and compare with target",
-            "Narrow the search space by half each iteration"
-        ],
-        "tags": [
-            "array",
-            "binary-search"
-        ]
-    },
-    {
-        "id": "group-anagrams",
-        "title": "Group Anagrams",
-        "slug": "group-anagrams",
-        "difficulty": "Medium",
-        "pattern": "Arrays & Hashing",
-        "description": "Given an array of strings strs, group the anagrams together. You can return the answer in any order.",
-        "constraints": "- 1 <= strs.length <= 10^4\n- 0 <= strs[i].length <= 100",
-        "examples": [
-            {
-                "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
-                "output": "[[\"bat\"],[\"nat\",\"tan\"],[\"ate\",\"eat\",\"tea\"]]"
-            }
-        ],
-        "hints": [
-            "Sort each string to use as a key",
-            "Or use character count as a key"
-        ],
-        "tags": [
-            "array",
-            "hash-table",
-            "string"
-        ]
-    },
-    {
-        "id": "top-k-frequent-elements",
-        "title": "Top K Frequent Elements",
-        "slug": "top-k-frequent-elements",
-        "difficulty": "Medium",
-        "pattern": "Arrays & Hashing",
-        "description": "Given an integer array nums and an integer k, return the k most frequent elements. You may return the answer in any order.",
-        "constraints": "- 1 <= nums.length <= 10^5\n- k is in the range [1, the number of unique elements in the array].",
-        "examples": [
-            {
-                "input": "nums = [1,1,1,2,2,3], k = 2",
-                "output": "[1,2]"
-            }
-        ],
-        "hints": [
-            "Count frequencies first",
-            "Use a heap or bucket sort"
-        ],
-        "tags": [
-            "array",
-            "hash-table",
-            "sorting",
-            "heap"
-        ]
-    },
-    {
-        "id": "product-of-array-except-self",
-        "title": "Product of Array Except Self",
-        "slug": "product-of-array-except-self",
-        "difficulty": "Medium",
-        "pattern": "Arrays & Hashing",
-        "description": "Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i].\n\nThe product of any prefix or suffix of nums is guaranteed to fit in a 32-bit integer.\n\nYou must write an algorithm that runs in O(n) time and without using the division operation.",
-        "constraints": "- 2 <= nums.length <= 10^5\n- -30 <= nums[i] <= 30",
-        "examples": [
-            {
-                "input": "nums = [1,2,3,4]",
-                "output": "[24,12,8,6]"
-            }
-        ],
-        "hints": [
-            "Calculate prefix products",
-            "Calculate suffix products"
-        ],
-        "tags": [
-            "array",
-            "prefix-sum"
-        ]
-    },
-    {
-        "id": "valid-palindrome",
-        "title": "Valid Palindrome",
-        "slug": "valid-palindrome",
-        "difficulty": "Easy",
-        "pattern": "Two Pointers",
-        "description": "A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.\n\nGiven a string s, return true if it is a palindrome, or false otherwise.",
-        "constraints": "- 1 <= s.length <= 2 * 10^5",
-        "examples": [
-            {
-                "input": "s = \"A man, a plan, a canal: Panama\"",
-                "output": "true"
-            }
-        ],
-        "hints": [
-            "Use two pointers starting from both ends",
-            "Skip non-alphanumeric characters"
-        ],
-        "tags": [
-            "two-pointers",
-            "string"
-        ]
-    },
-    {
-        "id": "3sum",
-        "title": "3Sum",
-        "slug": "3sum",
-        "difficulty": "Medium",
-        "pattern": "Two Pointers",
-        "description": "Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0.\n\nNotice that the solution set must not contain duplicate triplets.",
-        "constraints": "- 3 <= nums.length <= 3000\n- -10^5 <= nums[i] <= 10^5",
-        "examples": [
-            {
-                "input": "nums = [-1,0,1,2,-1,-4]",
-                "output": "[[-1,-1,2],[-1,0,1]]"
-            }
-        ],
-        "hints": [
-            "Sort the array first",
-            "Fix one number and solve 2Sum for the rest"
-        ],
-        "tags": [
-            "array",
-            "two-pointers",
-            "sorting"
-        ]
-    },
-    {
-        "id": "container-with-most-water",
-        "title": "Container With Most Water",
-        "slug": "container-with-most-water",
-        "difficulty": "Medium",
-        "pattern": "Two Pointers",
-        "description": "You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]).\n\nFind two lines that together with the x-axis form a container, such that the container contains the most water.\n\nReturn the maximum amount of water a container can store.",
-        "constraints": "- n == height.length\n- 2 <= n <= 10^5",
-        "examples": [
-            {
-                "input": "height = [1,8,6,2,5,4,8,3,7]",
-                "output": "49"
-            }
-        ],
-        "hints": [
-            "Start with max width (first and last lines)",
-            "Move the pointer with smaller height inward"
-        ],
-        "tags": [
-            "array",
-            "two-pointers",
-            "greedy"
-        ]
-    },
-    {
-        "id": "longest-substring-without-repeating-characters",
-        "title": "Longest Substring Without Repeating Characters",
-        "slug": "longest-substring-without-repeating-characters",
-        "difficulty": "Medium",
-        "pattern": "Sliding Window",
-        "description": "Given a string s, find the length of the longest substring without repeating characters.",
-        "constraints": "- 0 <= s.length <= 5 * 10^4",
-        "examples": [
-            {
-                "input": "s = \"abcabcbb\"",
-                "output": "3"
-            }
-        ],
-        "hints": [
-            "Use a sliding window",
-            "Use a set to track characters in the current window"
-        ],
-        "tags": [
-            "hash-table",
-            "string",
-            "sliding-window"
-        ]
-    },
-    {
-        "id": "min-stack",
-        "title": "Min Stack",
-        "slug": "min-stack",
-        "difficulty": "Medium",
-        "pattern": "Stack",
-        "description": "Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.",
-        "constraints": "- Methods pop, top and getMin operations will always be called on non-empty stacks.",
-        "examples": [],
-        "hints": [
-            "Use an extra stack to keep track of minimums"
-        ],
-        "tags": [
-            "stack",
-            "design"
-        ]
-    },
-    {
-        "id": "number-of-islands",
-        "title": "Number of Islands",
-        "slug": "number-of-islands",
-        "difficulty": "Medium",
-        "pattern": "Graphs",
-        "description": "Given an m x n 2D binary grid grid which represents a map of '1's (land) and '0's (water), return the number of islands.\n\nAn island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are all surrounded by water.",
-        "constraints": "- m == grid.length\n- n == grid[i].length",
-        "examples": [
-            {
-                "input": "grid = [[\"1\",\"1\",\"1\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"0\",\"0\"]]",
-                "output": "1"
-            }
-        ],
-        "hints": [
-            "Iterate through the grid",
-            "When you see a '1', increment count and BFS/DFS to mark connected land"
-        ],
-        "tags": [
-            "array",
-            "dfs",
-            "bfs",
-            "union-find"
-        ]
-    },
-    {
-        "id": "invert-binary-tree",
-        "title": "Invert Binary Tree",
-        "slug": "invert-binary-tree",
-        "difficulty": "Easy",
-        "pattern": "Trees",
-        "description": "Given the root of a binary tree, invert the tree, and return its root.",
-        "constraints": "- The number of nodes in the tree is in the range [0, 100].",
-        "examples": [
-            {
-                "input": "root = [4,2,7,1,3,6,9]",
-                "output": "[4,7,2,9,6,3,1]"
-            }
-        ],
-        "hints": [
-            "Swap left and right children",
-            "Recursively invert subtrees"
-        ],
-        "tags": [
-            "tree",
-            "dfs",
-            "bfs",
-            "binary-tree"
-        ]
-    },
-    {
-        "id": "evaluate-reverse-polish-notation",
-        "title": "Evaluate Reverse Polish Notation",
-        "slug": "evaluate-reverse-polish-notation",
-        "difficulty": "Medium",
-        "pattern": "Stack",
-        "description": "Evaluate the value of an arithmetic expression in Reverse Polish Notation. Valid operators are +, -, *, and /. Each operand may be an integer or another expression. Note that division between two integers should truncate toward zero.",
-        "constraints": "- 1 <= tokens.length <= 10^4",
-        "examples": [
-            {
-                "input": "tokens = [\"2\",\"1\",\"+\",\"3\",\"*\"]",
-                "output": "9"
-            }
-        ],
-        "hints": [
-            "Use a stack",
-            "Push numbers, pop two for operators"
-        ],
-        "tags": [
-            "array",
-            "math",
-            "stack"
-        ]
-    },
-    {
-        "id": "generate-parentheses",
-        "title": "Generate Parentheses",
-        "slug": "generate-parentheses",
-        "difficulty": "Medium",
-        "pattern": "Stack",
-        "description": "Given n pairs of parentheses, write a function to generate all combinations of well-formed parentheses.",
-        "constraints": "- 1 <= n <= 8",
-        "examples": [
-            {
-                "input": "n = 3",
-                "output": "[\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]"
-            }
-        ],
-        "hints": [
-            "Use backtracking",
-            "Keep track of open and closed counts"
-        ],
-        "tags": [
-            "string",
-            "dynamic-programming",
-            "backtracking"
-        ]
-    },
-    {
-        "id": "daily-temperatures",
-        "title": "Daily Temperatures",
-        "slug": "daily-temperatures",
-        "difficulty": "Medium",
-        "pattern": "Stack",
-        "description": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0.",
-        "constraints": "- 1 <= temperatures.length <= 10^5",
-        "examples": [
-            {
-                "input": "temperatures = [73,74,75,71,69,72,76,73]",
-                "output": "[1,1,4,2,1,1,0,0]"
-            }
-        ],
-        "hints": [
-            "Use a monotonic decreasing stack",
-            "Store indices in the stack"
-        ],
-        "tags": [
-            "array",
-            "stack",
-            "monotonic-stack"
-        ]
-    },
-    {
-        "id": "search-a-2d-matrix",
-        "title": "Search a 2D Matrix",
-        "slug": "search-a-2d-matrix",
-        "difficulty": "Medium",
-        "pattern": "Binary Search",
-        "description": "Write an efficient algorithm that searches for a value target in an m x n integer matrix matrix. This matrix has the following properties:\nIntegers in each row are sorted from left to right.\nThe first integer of each row is greater than the last integer of the previous row.",
-        "constraints": "- m == matrix.length\n- n == matrix[i].length",
-        "examples": [
-            {
-                "input": "matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3",
-                "output": "true"
-            }
-        ],
-        "hints": [
-            "Treat the 2D matrix as a flattened sorted array",
-            "Use binary search with coordinate mapping"
-        ],
-        "tags": [
-            "array",
-            "binary-search",
-            "matrix"
-        ]
-    },
-    {
-        "id": "koko-eating-bananas",
-        "title": "Koko Eating Bananas",
-        "slug": "koko-eating-bananas",
-        "difficulty": "Medium",
-        "pattern": "Binary Search",
-        "description": "Koko loves to eat bananas. There are n piles of bananas, the ith pile has piles[i] bananas. The guards have gone and will come back in h hours.\n\nKoko can decide her bananas-per-hour eating speed of k. Each hour, she chooses some pile of bananas and eats k bananas from that pile. If the pile has less than k bananas, she eats all of them instead and will not eat any more bananas during this hour.\n\nReturn the minimum integer k such that she can eat all the bananas within h hours.",
-        "constraints": "- 1 <= piles.length <= 10^4\n- piles.length <= h <= 10^9",
-        "examples": [
-            {
-                "input": "piles = [3,6,7,11], h = 8",
-                "output": "4"
-            }
-        ],
-        "hints": [
-            "Binary search on the speed k",
-            "Range of k is [1, max(piles)]"
-        ],
-        "tags": [
-            "array",
-            "binary-search"
-        ]
-    },
-    {
-        "id": "find-minimum-in-rotated-sorted-array",
-        "title": "Find Minimum in Rotated Sorted Array",
-        "slug": "find-minimum-in-rotated-sorted-array",
-        "difficulty": "Medium",
-        "pattern": "Binary Search",
-        "description": "Suppose an array of length n sorted in ascending order is rotated between 1 and n times. Given the sorted rotated array nums of unique elements, return the minimum element of this array.",
-        "constraints": "- 1 <= nums.length <= 5000",
-        "examples": [
-            {
-                "input": "nums = [3,4,5,1,2]",
-                "output": "1"
-            }
-        ],
-        "hints": [
-            "Use binary search",
-            "Compare mid with right to determine which half is sorted"
-        ],
-        "tags": [
-            "array",
-            "binary-search"
-        ]
-    },
-    {
-        "id": "remove-nth-node-from-end-of-list",
-        "title": "Remove Nth Node From End of List",
-        "slug": "remove-nth-node-from-end-of-list",
-        "difficulty": "Medium",
-        "pattern": "Linked Lists",
-        "description": "Given the head of a linked list, remove the nth node from the end of the list and return its head.",
-        "constraints": "- The number of nodes in the list is sz.",
-        "examples": [
-            {
-                "input": "head = [1,2,3,4,5], n = 2",
-                "output": "[1,2,3,5]"
-            }
-        ],
-        "hints": [
-            "Use two pointers",
-            "Move fast pointer n steps ahead, then move both"
-        ],
-        "tags": [
-            "linked-list",
-            "two-pointers"
-        ]
-    },
-    {
-        "id": "reorder-list",
-        "title": "Reorder List",
-        "slug": "reorder-list",
-        "difficulty": "Medium",
-        "pattern": "Linked Lists",
-        "description": "You are given the head of a singly linked-list. The list can be represented as: L0 → L1 → … → Ln - 1 → Ln\nReorder the list to be on the following form: L0 → Ln → L1 → Ln - 1 → L2 → Ln - 2 → …",
-        "constraints": "- 1 <= number of nodes <= 5 * 10^4",
-        "examples": [
-            {
-                "input": "head = [1,2,3,4]",
-                "output": "[1,4,2,3]"
-            }
-        ],
-        "hints": [
-            "Find middle",
-            "Reverse second half",
-            "Merge two halves"
-        ],
-        "tags": [
-            "linked-list",
-            "two-pointers",
-            "stack",
-            "recursion"
-        ]
-    },
-    {
-        "id": "linked-list-cycle",
-        "title": "Linked List Cycle",
-        "slug": "linked-list-cycle",
-        "difficulty": "Easy",
-        "pattern": "Linked Lists",
-        "description": "Given head, the head of a linked list, determine if the linked list has a cycle in it.",
-        "constraints": "- The number of nodes in the list is in the range [0, 10^4].",
-        "examples": [
-            {
-                "input": "head = [3,2,0,-4], pos = 1",
-                "output": "true"
-            }
-        ],
-        "hints": [
-            "Use Floyd's Cycle Finding Algorithm (Tortoise and Hare)"
-        ],
-        "tags": [
-            "hash-table",
-            "linked-list",
-            "two-pointers"
-        ]
-    },
-    {
-        "id": "maximum-depth-of-binary-tree",
-        "title": "Maximum Depth of Binary Tree",
-        "slug": "maximum-depth-of-binary-tree",
-        "difficulty": "Easy",
-        "pattern": "Trees",
-        "description": "Given the root of a binary tree, return its maximum depth.",
-        "constraints": "- The number of nodes in the tree is in the range [0, 10^4].",
-        "examples": [
-            {
-                "input": "root = [3,9,20,null,null,15,7]",
-                "output": "3"
-            }
-        ],
-        "hints": [
-            "Use recursion (DFS) or iteration (BFS)"
-        ],
-        "tags": [
-            "tree",
-            "dfs",
-            "bfs",
-            "binary-tree"
-        ]
-    },
-    {
-        "id": "same-tree",
-        "title": "Same Tree",
-        "slug": "same-tree",
-        "difficulty": "Easy",
-        "pattern": "Trees",
-        "description": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.",
-        "constraints": "- The number of nodes in both trees is in the range [0, 100].",
-        "examples": [
-            {
-                "input": "p = [1,2,3], q = [1,2,3]",
-                "output": "true"
-            }
-        ],
-        "hints": [
-            "Check if current nodes are null or equal",
-            "Recursively check left and right subtrees"
-        ],
-        "tags": [
-            "tree",
-            "dfs",
-            "bfs",
-            "binary-tree"
-        ]
-    },
-    {
-        "id": "subtree-of-another-tree",
-        "title": "Subtree of Another Tree",
-        "slug": "subtree-of-another-tree",
-        "difficulty": "Easy",
-        "pattern": "Trees",
-        "description": "Given the roots of two binary trees root and subRoot, return true if there is a subtree of root with the same structure and node values of subRoot and false otherwise.",
-        "constraints": "- The number of nodes in the root tree is in the range [1, 2000].",
-        "examples": [
-            {
-                "input": "root = [3,4,5,1,2], subRoot = [4,1,2]",
-                "output": "true"
-            }
-        ],
-        "hints": [
-            "Use the IsSameTree helper function",
-            "Check if subRoot is same as root or a subtree of left/right"
-        ],
-        "tags": [
-            "tree",
-            "dfs",
-            "binary-tree",
-            "hash-function"
-        ]
-    },
-    {
-        "id": "lowest-common-ancestor-of-a-binary-search-tree",
-        "title": "Lowest Common Ancestor of a Binary Search Tree",
-        "slug": "lowest-common-ancestor-of-a-binary-search-tree",
-        "difficulty": "Easy",
-        "pattern": "Trees",
-        "description": "Given a binary search tree (BST), find the lowest common ancestor (LCA) node of two given nodes in the BST.",
-        "constraints": "- The number of nodes in the tree is in the range [2, 10^5].",
-        "examples": [
-            {
-                "input": "root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8",
-                "output": "6"
-            }
-        ],
-        "hints": [
-            "Use BST property: left < root < right"
-        ],
-        "tags": [
-            "tree",
-            "dfs",
-            "binary-search-tree",
-            "binary-tree"
-        ]
-    },
-    {
-        "id": "binary-tree-level-order-traversal",
-        "title": "Binary Tree Level Order Traversal",
-        "slug": "binary-tree-level-order-traversal",
-        "difficulty": "Medium",
-        "pattern": "Trees",
-        "description": "Given the root of a binary tree, return the level order traversal of its nodes' values. (i.e., from left to right, level by level).",
-        "constraints": "- The number of nodes in the tree is in the range [0, 2000].",
-        "examples": [
-            {
-                "input": "root = [3,9,20,null,null,15,7]",
-                "output": "[[3],[9,20],[15,7]]"
-            }
-        ],
-        "hints": [
-            "Use BFS with a queue",
-            "Process nodes level by level"
-        ],
-        "tags": [
-            "tree",
-            "bfs",
-            "binary-tree"
-        ]
-    },
-    {
-        "id": "validate-binary-search-tree",
-        "title": "Validate Binary Search Tree",
-        "slug": "validate-binary-search-tree",
-        "difficulty": "Medium",
-        "pattern": "Trees",
-        "description": "Given the root of a binary tree, determine if it is a valid binary search tree (BST).",
-        "constraints": "- The number of nodes in the tree is in the range [1, 10^4].",
-        "examples": [
-            {
-                "input": "root = [2,1,3]",
-                "output": "true"
-            }
-        ],
-        "hints": [
-            "Use recursion with min/max boundaries"
-        ],
-        "tags": [
-            "tree",
-            "dfs",
-            "binary-search-tree",
-            "binary-tree"
-        ]
-    },
-    {
-        "id": "kth-smallest-element-in-a-bst",
-        "title": "Kth Smallest Element in a BST",
-        "slug": "kth-smallest-element-in-a-bst",
-        "difficulty": "Medium",
-        "pattern": "Trees",
-        "description": "Given the root of a binary search tree, and an integer k, return the kth smallest value (1-indexed) of all the values of the nodes in the tree.",
-        "constraints": "- The number of nodes in the tree is n.",
-        "examples": [
-            {
-                "input": "root = [3,1,4,null,2], k = 1",
-                "output": "1"
-            }
-        ],
-        "hints": [
-            "Inorder traversal of a BST gives sorted values"
-        ],
-        "tags": [
-            "tree",
-            "dfs",
-            "binary-search-tree",
-            "binary-tree"
-        ]
-    },
-    {
-        "id": "max-area-of-island",
-        "title": "Max Area of Island",
-        "slug": "max-area-of-island",
-        "difficulty": "Medium",
-        "pattern": "Graphs",
-        "description": "You are given an m x n binary matrix grid. An island is a group of 1s (representing land) connected 4-directionally (horizontal or vertical). You may assume all four edges of the grid are surrounded by water.\n\nThe area of an island is the number of cells with a value 1 in the island.\n\nReturn the maximum area of an island in grid. If there is no island, return 0.",
-        "constraints": "- m == grid.length\n- n == grid[i].length",
-        "examples": [
-            {
-                "input": "grid = [[0,0,1,0,0,0,0,1,0,0,0,0,0],...]",
-                "output": "6"
-            }
-        ],
-        "hints": [
-            "DFS or BFS to find area of each island",
-            "Track visited cells"
-        ],
-        "tags": [
-            "array",
-            "dfs",
-            "bfs",
-            "union-find",
-            "matrix"
-        ]
-    },
-    {
-        "id": "clone-graph",
-        "title": "Clone Graph",
-        "slug": "clone-graph",
-        "difficulty": "Medium",
-        "pattern": "Graphs",
-        "description": "Given a reference of a node in a connected undirected graph.\n\nReturn a deep copy (clone) of the graph.",
-        "constraints": "- The number of nodes in the graph is in the range [0, 100].",
-        "examples": [
-            {
-                "input": "adjList = [[2,4],[1,3],[2,4],[1,3]]",
-                "output": "[[2,4],[1,3],[2,4],[1,3]]"
-            }
-        ],
-        "hints": [
-            "Use a hash map to track visited/cloned nodes"
-        ],
-        "tags": [
-            "hash-table",
-            "dfs",
-            "bfs",
-            "graph"
-        ]
-    },
-    {
-        "id": "rotting-oranges",
-        "title": "Rotting Oranges",
-        "slug": "rotting-oranges",
-        "difficulty": "Medium",
-        "pattern": "Graphs",
-        "description": "You are given an m x n grid where each cell can have one of three values:\n- 0 representing an empty cell,\n- 1 representing a fresh orange, or\n- 2 representing a rotten orange.\n\nEvery minute, any fresh orange that is 4-directionally adjacent to a rotten orange becomes rotten.\n\nReturn the minimum number of minutes that must elapse until no cell has a fresh orange. If this is impossible, return -1.",
-        "constraints": "- m == grid.length\n- n == grid[i].length",
-        "examples": [
-            {
-                "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
-                "output": "4"
-            }
-        ],
-        "hints": [
-            "Multi-source BFS",
-            "Start BFS from all rotten oranges at t=0"
-        ],
-        "tags": [
-            "array",
-            "bfs",
-            "matrix"
-        ]
-    },
-    {
-        "id": "course-schedule",
-        "title": "Course Schedule",
-        "slug": "course-schedule",
-        "difficulty": "Medium",
-        "pattern": "Graphs",
-        "description": "There are a total of numCourses courses you have to take, labeled from 0 to numCourses - 1. You are given an array prerequisites where prerequisites[i] = [ai, bi] indicates that you must take course bi first if you want to take course ai.\n\nReturn true if you can finish all courses. Otherwise, return false.",
-        "constraints": "- 1 <= numCourses <= 2000",
-        "examples": [
-            {
-                "input": "numCourses = 2, prerequisites = [[1,0]]",
-                "output": "true"
-            }
-        ],
-        "hints": [
-            "Detect cycle in directed graph",
-            "Use Topological Sort (Kahn's Algorithm)"
-        ],
-        "tags": [
-            "dfs",
-            "bfs",
-            "graph",
-            "topological-sort"
-        ]
-    },
-    {
-        "id": "longest-repeating-character-replacement",
-        "title": "Longest Repeating Character Replacement",
-        "slug": "longest-repeating-character-replacement",
-        "difficulty": "Medium",
-        "pattern": "Sliding Window",
-        "description": "You are given a string s and an integer k. You can choose any character of the string and change it to any other uppercase English character. You can perform this operation at most k times.\nReturn the length of the longest substring containing the same letter you can get after performing the above operations.",
-        "constraints": "- 1 <= s.length <= 10^5",
-        "examples": [
-            {
-                "input": "s = \"ABAB\", k = 2",
-                "output": "4"
-            }
-        ],
-        "hints": [
-            "Use sliding window",
-            "Track max frequency count in current window"
-        ],
-        "tags": [
-            "hash-table",
-            "string",
-            "sliding-window"
-        ]
-    },
-    {
-        "id": "minimum-window-substring",
-        "title": "Minimum Window Substring",
-        "slug": "minimum-window-substring",
-        "difficulty": "Hard",
-        "pattern": "Sliding Window",
-        "description": "Given two strings s and t of lengths m and n respectively, return the minimum window substring of s such that every character in t (including duplicates) is included in the window. If there is no such substring, return the empty string \"\".",
-        "constraints": "- m, n <= 10^5",
-        "examples": [
-            {
-                "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
-                "output": "\"BANC\""
-            }
-        ],
-        "hints": [
-            "Use two pointers with a frequency map",
-            "Shrink window when condition meets"
-        ],
-        "tags": [
-            "hash-table",
-            "string",
-            "sliding-window"
-        ]
-    },
-    {
-        "id": "largest-rectangle-in-histogram",
-        "title": "Largest Rectangle in Histogram",
-        "slug": "largest-rectangle-in-histogram",
-        "difficulty": "Hard",
-        "pattern": "Stack",
-        "description": "Given an array of integers heights representing the histogram's bar height where the width of each bar is 1, return the area of the largest rectangle in the histogram.",
-        "constraints": "- 1 <= heights.length <= 10^5",
-        "examples": [
-            {
-                "input": "heights = [2,1,5,6,2,3]",
-                "output": "10"
-            }
-        ],
-        "hints": [
-            "Use a monotonic increasing stack",
-            "Calculate area for each popped bar"
-        ],
-        "tags": [
-            "array",
-            "stack",
-            "monotonic-stack"
-        ]
-    },
-    {
-        "id": "merge-k-sorted-lists",
-        "title": "Merge k Sorted Lists",
-        "slug": "merge-k-sorted-lists",
-        "difficulty": "Hard",
-        "pattern": "Heap / Priority Queue",
-        "description": "You are given an array of k linked-lists lists, each linked-list is sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
-        "constraints": "- k == lists.length\n- 0 <= k <= 10^4",
-        "examples": [
-            {
-                "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
-                "output": "[1,1,2,3,4,4,5,6]"
-            }
-        ],
-        "hints": [
-            "Result is still sorted",
-            "Use Min Heap to find smallest node efficiently"
-        ],
-        "tags": [
-            "linked-list",
-            "divide-and-conquer",
-            "heap"
-        ]
-    },
-    {
-        "id": "construct-binary-tree-from-preorder-and-inorder-traversal",
-        "title": "Construct Binary Tree from Preorder and Inorder Traversal",
-        "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
-        "difficulty": "Medium",
-        "pattern": "Trees",
-        "description": "Given two integer arrays preorder and inorder where preorder is the preorder traversal of a binary tree and inorder is the inorder traversal of the same tree, construct and return the binary tree.",
-        "constraints": "- preorder and inorder consist of unique values.",
-        "examples": [
-            {
-                "input": "preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]",
-                "output": "[3,9,20,null,null,15,7]"
-            }
-        ],
-        "hints": [
-            "First element of preorder is root",
-            "Find root in inorder to split left/right subtrees"
-        ],
-        "tags": [
-            "array",
-            "hash-table",
-            "divide-and-conquer",
-            "tree",
-            "binary-tree"
-        ]
-    },
-    {
-        "id": "binary-tree-maximum-path-sum",
-        "title": "Binary Tree Maximum Path Sum",
-        "slug": "binary-tree-maximum-path-sum",
-        "difficulty": "Hard",
-        "pattern": "Trees",
-        "description": "A path in a binary tree is a sequence of nodes where each pair of adjacent nodes in the sequence has an edge connecting them. The path must contain at least one node and does not need to go through the root. Given the root of a binary tree, return the maximum path sum of any non-empty path.",
-        "constraints": "- The number of nodes in the tree is in the range [1, 3 * 10^4].",
-        "examples": [
-            {
-                "input": "root = [-10,9,20,null,null,15,7]",
-                "output": "42"
-            }
-        ],
-        "hints": [
-            "Use recursion",
-            "For each node, compute max gain from left and right"
-        ],
-        "tags": [
-            "dynamic-programming",
-            "tree",
-            "dfs",
-            "binary-tree"
-        ]
-    },
-    {
-        "id": "serialize-and-deserialize-binary-tree",
-        "title": "Serialize and Deserialize Binary Tree",
-        "slug": "serialize-and-deserialize-binary-tree",
-        "difficulty": "Hard",
-        "pattern": "Trees",
-        "description": "Design an algorithm to serialize and deserialize a binary tree. There is no restriction on how your serialization/deserialization algorithm should work. You just need to ensure that a binary tree can be serialized to a string and this string can be deserialized to the original tree structure.",
-        "constraints": "- The number of nodes in the tree is in the range [0, 10^4].",
-        "examples": [
-            {
-                "input": "root = [1,2,3,null,null,4,5]",
-                "output": "[1,2,3,null,null,4,5]"
-            }
-        ],
-        "hints": [
-            "Use Preorder traversal (DFS) or Level Order (BFS)",
-            "Handle nulls explicitly"
-        ],
-        "tags": [
-            "string",
-            "tree",
-            "dfs",
-            "bfs",
-            "design",
-            "binary-tree"
-        ]
-    },
-    {
-        "id": "implement-trie-prefix-tree",
-        "title": "Implement Trie (Prefix Tree)",
-        "slug": "implement-trie-prefix-tree",
-        "difficulty": "Medium",
-        "pattern": "Tries",
-        "description": "A trie (pronounced as \"try\") or prefix tree is a tree data structure used to efficiently store and retrieve keys in a dataset of strings. There are various applications of this data structure, such as autocomplete and spellchecker. Implement the Trie class.",
-        "constraints": "- 1 <= word.length <= 2000",
-        "examples": [],
-        "hints": [
-            "Each node should contain a map to children and isEnd boolean"
-        ],
-        "tags": [
-            "hash-table",
-            "string",
-            "design",
-            "trie"
-        ]
-    },
-    {
-        "id": "design-add-and-search-words-data-structure",
-        "title": "Design Add and Search Words Data Structure",
-        "slug": "design-add-and-search-words-data-structure",
-        "difficulty": "Medium",
-        "pattern": "Tries",
-        "description": "Design a data structure that supports adding new words and finding if a string matches any previously added string. Word search supports '.' which can match any letter.",
-        "constraints": "- 1 <= word.length <= 25",
-        "examples": [],
-        "hints": [
-            "Use Trie",
-            "Use DFS for dot matching to check all children"
-        ],
-        "tags": [
-            "string",
-            "dfs",
-            "design",
-            "trie"
-        ]
-    },
-    {
-        "id": "word-search-ii",
-        "title": "Word Search II",
-        "slug": "word-search-ii",
-        "difficulty": "Hard",
-        "pattern": "Tries",
-        "description": "Given an m x n board of characters and a list of strings words, return all words on the board. Each word must be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once in a word.",
-        "constraints": "- m == board.length, n == board[i].length",
-        "examples": [
-            {
-                "input": "board = [[\"o\",\"a\",\"a\",\"n\"],...], words = [\"oath\",\"pea\",\"eat\",\"rain\"]",
-                "output": "[\"eat\",\"oath\"]"
-            }
-        ],
-        "hints": [
-            "Store words in a Trie",
-            "Backtracking (DFS) on the grid matched with Trie nodes"
-        ],
-        "tags": [
-            "array",
-            "string",
-            "backtracking",
-            "trie",
-            "matrix"
-        ]
-    },
-    {
-        "id": "find-median-from-data-stream",
-        "title": "Find Median from Data Stream",
-        "slug": "find-median-from-data-stream",
-        "difficulty": "Hard",
-        "pattern": "Heap / Priority Queue",
-        "description": "The median is the middle value in an ordered integer list. Implement the MedianFinder class: addNum(int num) adds the integer num from the data stream to the data structure. findMedian() returns the median of all elements so far.",
-        "constraints": "- -10^5 <= num <= 10^5",
-        "examples": [],
-        "hints": [
-            "Use two heaps: max-heap for first half, min-heap for second half"
-        ],
-        "tags": [
-            "two-pointers",
-            "design",
-            "sorting",
-            "heap",
-            "data-stream"
-        ]
-    },
-    {
-        "id": "pacific-atlantic-water-flow",
-        "title": "Pacific Atlantic Water Flow",
-        "slug": "pacific-atlantic-water-flow",
-        "difficulty": "Medium",
-        "pattern": "Graphs",
-        "description": "There is an m x n rectangular island that borders both the Pacific Ocean and Atlantic Ocean. The Pacific Ocean touches the island's left and top edges, and the Atlantic Ocean touches the island's right and bottom edges. Return a 2D list of grid coordinates result where result[i] = [ri, ci] denotes that rain water can flow from cell (ri, ci) to both the Pacific and Atlantic oceans.",
-        "constraints": "- m == heights.length",
-        "examples": [
-            {
-                "input": "heights = [[1,2,2,3,5],...]",
-                "output": "[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]"
-            }
-        ],
-        "hints": [
-            "Flow water backwards from oceans",
-            "Two sets: reachable from Pacific, reachable from Atlantic"
-        ],
-        "tags": [
-            "array",
-            "dfs",
-            "bfs",
-            "matrix"
-        ]
-    },
-    {
-        "id": "surrounded-regions",
-        "title": "Surrounded Regions",
-        "slug": "surrounded-regions",
-        "difficulty": "Medium",
-        "pattern": "Graphs",
-        "description": "Given an m x n matrix board containing 'X' and 'O', capture all regions that are 4-directionally surrounded by 'X'. A region is captured by flipping all 'O's into 'X's in that surrounded region.",
-        "constraints": "- m == board.length",
-        "examples": [
-            {
-                "input": "board = [[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"O\",\"O\",\"X\"],...]",
-                "output": "[[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\",\"X\"],...]"
-            }
-        ],
-        "hints": [
-            "Identify 'O's connected to border (cannot be captured)",
-            "Run DFS/BFS from border 'O's"
-        ],
-        "tags": [
-            "array",
-            "dfs",
-            "bfs",
-            "union-find",
-            "matrix"
-        ]
-    },
-    {
-        "id": "house-robber",
-        "title": "House Robber",
-        "slug": "house-robber",
-        "difficulty": "Medium",
-        "pattern": "1D Dynamic Programming",
-        "description": "You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, the only constraint stopping you from robbing each of them is that adjacent houses have security systems connected and it will automatically contact the police if two adjacent houses were broken into on the same night. Return the maximum amount of money you can rob tonight without alerting the police.",
-        "constraints": "- 1 <= nums.length <= 100",
-        "examples": [
-            {
-                "input": "nums = [1,2,3,1]",
-                "output": "4"
-            }
-        ],
-        "hints": [
-            "dp[i] = max(dp[i-1], nums[i] + dp[i-2])"
-        ],
-        "tags": [
-            "array",
-            "dynamic-programming"
-        ]
-    },
-    {
-        "id": "house-robber-ii",
-        "title": "House Robber II",
-        "slug": "house-robber-ii",
-        "difficulty": "Medium",
-        "pattern": "1D Dynamic Programming",
-        "description": "You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed. All houses at this place are arranged in a circle. Return the maximum amount of money you can rob tonight without alerting the police.",
-        "constraints": "- 1 <= nums.length <= 100",
-        "examples": [
-            {
-                "input": "nums = [2,3,2]",
-                "output": "3"
-            }
-        ],
-        "hints": [
-            "Break circle into two linear problems: 0 to n-2 and 1 to n-1"
-        ],
-        "tags": [
-            "array",
-            "dynamic-programming"
-        ]
-    },
-    {
-        "id": "longest-palindromic-substring",
-        "title": "Longest Palindromic Substring",
-        "slug": "longest-palindromic-substring",
-        "difficulty": "Medium",
-        "pattern": "1D Dynamic Programming",
-        "description": "Given a string s, return the longest palindromic substring in s.",
-        "constraints": "- 1 <= s.length <= 1000",
-        "examples": [
-            {
-                "input": "s = \"babad\"",
-                "output": "\"bab\""
-            }
-        ],
-        "hints": [
-            "Expand around center",
-            "Consider both odd and even length centers"
-        ],
-        "tags": [
-            "string",
-            "dynamic-programming"
-        ]
-    },
-    {
-        "id": "palindromic-substrings",
-        "title": "Palindromic Substrings",
-        "slug": "palindromic-substrings",
-        "difficulty": "Medium",
-        "pattern": "1D Dynamic Programming",
-        "description": "Given a string s, return the number of palindromic substrings in it.",
-        "constraints": "- 1 <= s.length <= 1000",
-        "examples": [
-            {
-                "input": "s = \"abc\"",
-                "output": "3"
-            }
-        ],
-        "hints": [
-            "Expand around center for each index"
-        ],
-        "tags": [
-            "string",
-            "dynamic-programming"
-        ]
-    },
-    {
-        "id": "decode-ways",
-        "title": "Decode Ways",
-        "slug": "decode-ways",
-        "difficulty": "Medium",
-        "pattern": "1D Dynamic Programming",
-        "description": "A message containing letters from A-Z can be encoded into numbers using the mapping 'A' -> \"1\", 'B' -> \"2\", ... 'Z' -> \"26\". Given a string s containing only digits, return the number of ways to decode it.",
-        "constraints": "- 1 <= s.length <= 100",
-        "examples": [
-            {
-                "input": "s = \"12\"",
-                "output": "2"
-            }
-        ],
-        "hints": [
-            "dp[i] depends on single digit validity (s[i]) and two digit validity (s[i-1:i+1])"
-        ],
-        "tags": [
-            "string",
-            "dynamic-programming"
-        ]
-    },
-    {
-        "id": "coin-change",
-        "title": "Coin Change",
-        "slug": "coin-change",
-        "difficulty": "Medium",
-        "pattern": "1D Dynamic Programming",
-        "description": "You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money. Return the fewest number of coins that you need to make up that amount. If that amount cannot be made up by any combination of the coins, return -1.",
-        "constraints": "- 1 <= coins.length <= 12",
-        "examples": [
-            {
-                "input": "coins = [1,2,5], amount = 11",
-                "output": "3"
-            }
-        ],
-        "hints": [
-            "Unbounded knapsack",
-            "dp[i] = min(dp[i], dp[i-coin] + 1)"
-        ],
-        "tags": [
-            "array",
-            "dynamic-programming",
-            "breadth-first-search"
-        ]
-    },
-    {
-        "id": "jump-game",
-        "title": "Jump Game",
-        "slug": "jump-game",
-        "difficulty": "Medium",
-        "pattern": "Greedy",
-        "description": "You are given an integer array nums. You are initially positioned at the array's first index, and each element in the array represents your maximum jump length at that position. Return true if you can reach the last index, or false otherwise.",
-        "constraints": "- 1 <= nums.length <= 10^4",
-        "examples": [
-            {
-                "input": "nums = [2,3,1,1,4]",
-                "output": "true"
-            }
-        ],
-        "hints": [
-            "Track maximum reachable index"
-        ],
-        "tags": [
-            "array",
-            "dynamic-programming",
-            "greedy"
-        ]
-    },
-    {
-        "id": "insert-interval",
-        "title": "Insert Interval",
-        "slug": "insert-interval",
-        "difficulty": "Medium",
-        "pattern": "Intervals",
-        "description": "You are given an array of non-overlapping intervals intervals where intervals[i] = [starti, endi] represent the start and the end of the ith interval and intervals is sorted in ascending order by starti. You are also given an interval newInterval = [start, end] that represents the start and end of another interval. Insert newInterval into intervals such that intervals is still sorted in ascending order and intervals still does not have any overlapping intervals (merge overlapping intervals if necessary).",
-        "constraints": "- 0 <= intervals.length <= 10^4",
-        "examples": [
-            {
-                "input": "intervals = [[1,3],[6,9]], newInterval = [2,5]",
-                "output": "[[1,5],[6,9]]"
-            }
-        ],
-        "hints": [
-            "Add all intervals ending before newInterval",
-            "Merge overlapping with newInterval",
-            "Add remaining"
-        ],
-        "tags": [
-            "array",
-            "sorting"
-        ]
-    },
-    {
-        "id": "merge-intervals",
-        "title": "Merge Intervals",
-        "slug": "merge-intervals",
-        "difficulty": "Medium",
-        "pattern": "Intervals",
-        "description": "Given an array of intervals where intervals[i] = [starti, endi], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input.",
-        "constraints": "- 1 <= intervals.length <= 10^4",
-        "examples": [
-            {
-                "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
-                "output": "[[1,6],[8,10],[15,18]]"
-            }
-        ],
-        "hints": [
-            "Sort by start time",
-            "Iterate and merge if starts <= prev end"
-        ],
-        "tags": [
-            "array",
-            "sorting"
-        ]
-    },
-    {
-        "id": "rotate-image",
-        "title": "Rotate Image",
-        "slug": "rotate-image",
-        "difficulty": "Medium",
-        "pattern": "Math & Geometry",
-        "description": "You are given an n x n 2D matrix representing an image, rotate the image by 90 degrees (clockwise). You have to rotate the image in-place, which means you have to modify the input 2D matrix directly. DO NOT allocate another 2D matrix and do the rotation.",
-        "constraints": "- n == matrix.length == matrix[i].length",
-        "examples": [
-            {
-                "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
-                "output": "[[7,4,1],[8,5,2],[9,6,3]]"
-            }
-        ],
-        "hints": [
-            "Transpose matrix (rows -> cols)",
-            "Reverse each row"
-        ],
-        "tags": [
-            "array",
-            "math",
-            "matrix"
-        ]
-    },
-    {
-        "id": "number-of-1-bits",
-        "title": "Number of 1 Bits",
-        "slug": "number-of-1-bits",
-        "difficulty": "Easy",
-        "pattern": "Bit Manipulation",
-        "description": "Write a function that takes an unsigned integer and returns the number of '1' bits it has (also known as the Hamming weight).",
-        "constraints": "- n is a binary string of length 32.",
-        "examples": [
-            {
-                "input": "n = 00000000000000000000000000001011",
-                "output": "3"
-            }
-        ],
-        "hints": [
-            "n & (n-1) drops the lowest set bit"
-        ],
-        "tags": [
-            "bit-manipulation"
-        ]
-    },
-    {
-        "id": "counting-bits",
-        "title": "Counting Bits",
-        "slug": "counting-bits",
-        "difficulty": "Easy",
-        "pattern": "Bit Manipulation",
-        "description": "Given an integer n, return an array ans of length n + 1 such that for each i (0 <= i <= n), ans[i] is the number of 1's in the binary representation of i.",
-        "constraints": "- 0 <= n <= 10^5",
-        "examples": [
-            {
-                "input": "n = 2",
-                "output": "[0,1,1]"
-            }
-        ],
-        "hints": [
-            "dp[i] = dp[i >> 1] + (i & 1)"
-        ],
-        "tags": [
-            "dynamic-programming",
-            "bit-manipulation"
-        ]
-    },
-    {
-        "id": "reverse-bits",
-        "title": "Reverse Bits",
-        "slug": "reverse-bits",
-        "difficulty": "Easy",
-        "pattern": "Bit Manipulation",
-        "description": "Reverse bits of a given 32 bits unsigned integer.",
-        "constraints": "- 32 bits",
-        "examples": [
-            {
-                "input": "n = 00000010100101000001111010011100",
-                "output": "964176192 (00111001011110000010100101000000)"
-            }
-        ],
-        "hints": [
-            "Iterate 32 times",
-            "Extract and shift bits"
-        ],
-        "tags": [
-            "divide-and-conquer",
-            "bit-manipulation"
-        ]
-    }
+  {
+    "id": "two-sum",
+    "title": "Two Sum",
+    "slug": "two-sum",
+    "difficulty": "Easy",
+    "pattern": "Arrays & Hashing",
+    "description": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice.\n\nYou can return the answer in any order.",
+    "constraints": "- 2 <= nums.length <= 10^4\n- -10^9 <= nums[i] <= 10^9\n- -10^9 <= target <= 10^9\n- Only one valid answer exists.",
+    "examples": [
+      {
+        "input": "nums = [2,7,11,15], target = 9",
+        "output": "[0,1]",
+        "explanation": "Because nums[0] + nums[1] == 9, we return [0, 1]."
+      },
+      {
+        "input": "nums = [3,2,4], target = 6",
+        "output": "[1,2]"
+      }
+    ],
+    "hints": [
+      "Use a hash map to store numbers you've seen",
+      "For each number, check if target - number exists in the map"
+    ],
+    "tags": ["array", "hash-table"]
+  },
+  {
+    "id": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "difficulty": "Easy",
+    "pattern": "Arrays & Hashing",
+    "description": "You are given an array prices where prices[i] is the price of a given stock on the ith day.\n\nYou want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock.\n\nReturn the maximum profit you can achieve from this transaction. If you cannot achieve any profit, return 0.",
+    "constraints": "- 1 <= prices.length <= 10^5\n- 0 <= prices[i] <= 10^4",
+    "examples": [
+      {
+        "input": "prices = [7,1,5,3,6,4]",
+        "output": "5",
+        "explanation": "Buy on day 2 (price = 1) and sell on day 5 (price = 6), profit = 6-1 = 5."
+      },
+      {
+        "input": "prices = [7,6,4,3,1]",
+        "output": "0",
+        "explanation": "No transactions are done and the max profit = 0."
+      }
+    ],
+    "hints": [
+      "Track the minimum price seen so far",
+      "Calculate profit at each day and update maximum"
+    ],
+    "tags": ["array", "dynamic-programming"]
+  },
+  {
+    "id": "contains-duplicate",
+    "title": "Contains Duplicate",
+    "slug": "contains-duplicate",
+    "difficulty": "Easy",
+    "pattern": "Arrays & Hashing",
+    "description": "Given an integer array nums, return true if any value appears at least twice in the array, and return false if every element is distinct.",
+    "constraints": "- 1 <= nums.length <= 10^5\n- -10^9 <= nums[i] <= 10^9",
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1]",
+        "output": "true"
+      },
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "false"
+      }
+    ],
+    "hints": [
+      "Use a hash set to track seen numbers",
+      "Consider sorting as an alternative approach"
+    ],
+    "tags": ["array", "hash-table", "sorting"]
+  },
+  {
+    "id": "valid-anagram",
+    "title": "Valid Anagram",
+    "slug": "valid-anagram",
+    "difficulty": "Easy",
+    "pattern": "Arrays & Hashing",
+    "description": "Given two strings s and t, return true if t is an anagram of s, and false otherwise.\n\nAn Anagram is a word or phrase formed by rearranging the letters of a different word or phrase, typically using all the original letters exactly once.",
+    "constraints": "- 1 <= s.length, t.length <= 5 * 10^4\n- s and t consist of lowercase English letters.",
+    "examples": [
+      {
+        "input": "s = \"anagram\", t = \"nagaram\"",
+        "output": "true"
+      },
+      {
+        "input": "s = \"rat\", t = \"car\"",
+        "output": "false"
+      }
+    ],
+    "hints": [
+      "Count character frequencies using a hash map",
+      "Sorting both strings is another valid approach"
+    ],
+    "tags": ["hash-table", "string", "sorting"]
+  },
+  {
+    "id": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "slug": "valid-parentheses",
+    "difficulty": "Easy",
+    "pattern": "Stack",
+    "description": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.\n\nAn input string is valid if:\n1. Open brackets must be closed by the same type of brackets.\n2. Open brackets must be closed in the correct order.\n3. Every close bracket has a corresponding open bracket of the same type.",
+    "constraints": "- 1 <= s.length <= 10^4\n- s consists of parentheses only '()[]{}'.",
+    "examples": [
+      {
+        "input": "s = \"()\"",
+        "output": "true"
+      },
+      {
+        "input": "s = \"()[]{}\"",
+        "output": "true"
+      },
+      {
+        "input": "s = \"(]\"",
+        "output": "false"
+      }
+    ],
+    "hints": [
+      "Use a stack to track opening brackets",
+      "When you see a closing bracket, check if it matches the top of the stack"
+    ],
+    "tags": ["string", "stack"]
+  },
+  {
+    "id": "merge-two-sorted-lists",
+    "title": "Merge Two Sorted Lists",
+    "slug": "merge-two-sorted-lists",
+    "difficulty": "Easy",
+    "pattern": "Linked Lists",
+    "description": "You are given the heads of two sorted linked lists list1 and list2.\n\nMerge the two lists into one sorted list. The list should be made by splicing together the nodes of the first two lists.\n\nReturn the head of the merged linked list.",
+    "constraints": "- The number of nodes in both lists is in the range [0, 50].\n- -100 <= Node.val <= 100\n- Both list1 and list2 are sorted in non-decreasing order.",
+    "examples": [
+      {
+        "input": "list1 = [1,2,4], list2 = [1,3,4]",
+        "output": "[1,1,2,3,4,4]"
+      },
+      {
+        "input": "list1 = [], list2 = []",
+        "output": "[]"
+      }
+    ],
+    "hints": [
+      "Use a dummy node to simplify edge cases",
+      "Compare values and attach the smaller node"
+    ],
+    "tags": ["linked-list", "recursion"]
+  },
+  {
+    "id": "reverse-linked-list",
+    "title": "Reverse Linked List",
+    "slug": "reverse-linked-list",
+    "difficulty": "Easy",
+    "pattern": "Linked Lists",
+    "description": "Given the head of a singly linked list, reverse the list, and return the reversed list.",
+    "constraints": "- The number of nodes in the list is the range [0, 5000].\n- -5000 <= Node.val <= 5000",
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5]",
+        "output": "[5,4,3,2,1]"
+      },
+      {
+        "input": "head = [1,2]",
+        "output": "[2,1]"
+      }
+    ],
+    "hints": [
+      "Track three pointers: previous, current, and next",
+      "Iteratively reverse the direction of each link"
+    ],
+    "tags": ["linked-list", "recursion"]
+  },
+  {
+    "id": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "slug": "maximum-subarray",
+    "difficulty": "Medium",
+    "pattern": "Dynamic Programming",
+    "description": "Given an integer array nums, find the subarray with the largest sum, and return its sum.",
+    "constraints": "- 1 <= nums.length <= 10^5\n- -10^4 <= nums[i] <= 10^4",
+    "examples": [
+      {
+        "input": "nums = [-2,1,-3,4,-1,2,1,-5,4]",
+        "output": "6",
+        "explanation": "The subarray [4,-1,2,1] has the largest sum 6."
+      },
+      {
+        "input": "nums = [1]",
+        "output": "1"
+      }
+    ],
+    "hints": ["Use Kadane's algorithm", "Track current sum and maximum sum"],
+    "tags": ["array", "dynamic-programming", "divide-and-conquer"]
+  },
+  {
+    "id": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "slug": "climbing-stairs",
+    "difficulty": "Easy",
+    "pattern": "Dynamic Programming",
+    "description": "You are climbing a staircase. It takes n steps to reach the top.\n\nEach time you can either climb 1 or 2 steps. In how many distinct ways can you climb to the top?",
+    "constraints": "- 1 <= n <= 45",
+    "examples": [
+      {
+        "input": "n = 2",
+        "output": "2",
+        "explanation": "Two ways: 1+1, or 2"
+      },
+      {
+        "input": "n = 3",
+        "output": "3",
+        "explanation": "Three ways: 1+1+1, 1+2, or 2+1"
+      }
+    ],
+    "hints": [
+      "This is a Fibonacci sequence problem",
+      "Number of ways to step n = ways(n-1) + ways(n-2)"
+    ],
+    "tags": ["math", "dynamic-programming", "memoization"]
+  },
+  {
+    "id": "binary-search",
+    "title": "Binary Search",
+    "slug": "binary-search",
+    "difficulty": "Easy",
+    "pattern": "Binary Search",
+    "description": "Given an array of integers nums which is sorted in ascending order, and an integer target, write a function to search target in nums. If target exists, then return its index. Otherwise, return -1.\n\nYou must write an algorithm with O(log n) runtime complexity.",
+    "constraints": "- 1 <= nums.length <= 10^4\n- -10^4 < nums[i], target < 10^4\n- All the integers in nums are unique.\n- nums is sorted in ascending order.",
+    "examples": [
+      {
+        "input": "nums = [-1,0,3,5,9,12], target = 9",
+        "output": "4",
+        "explanation": "9 exists in nums and its index is 4"
+      },
+      {
+        "input": "nums = [-1,0,3,5,9,12], target = 2",
+        "output": "-1",
+        "explanation": "2 does not exist in nums so return -1"
+      }
+    ],
+    "hints": [
+      "Use two pointers: left and right",
+      "Calculate mid and compare with target",
+      "Narrow the search space by half each iteration"
+    ],
+    "tags": ["array", "binary-search"]
+  },
+  {
+    "id": "group-anagrams",
+    "title": "Group Anagrams",
+    "slug": "group-anagrams",
+    "difficulty": "Medium",
+    "pattern": "Arrays & Hashing",
+    "description": "Given an array of strings strs, group the anagrams together. You can return the answer in any order.",
+    "constraints": "- 1 <= strs.length <= 10^4\n- 0 <= strs[i].length <= 100",
+    "examples": [
+      {
+        "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+        "output": "[[\"bat\"],[\"nat\",\"tan\"],[\"ate\",\"eat\",\"tea\"]]"
+      }
+    ],
+    "hints": ["Sort each string to use as a key", "Or use character count as a key"],
+    "tags": ["array", "hash-table", "string"]
+  },
+  {
+    "id": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "slug": "top-k-frequent-elements",
+    "difficulty": "Medium",
+    "pattern": "Arrays & Hashing",
+    "description": "Given an integer array nums and an integer k, return the k most frequent elements. You may return the answer in any order.",
+    "constraints": "- 1 <= nums.length <= 10^5\n- k is in the range [1, the number of unique elements in the array].",
+    "examples": [
+      {
+        "input": "nums = [1,1,1,2,2,3], k = 2",
+        "output": "[1,2]"
+      }
+    ],
+    "hints": ["Count frequencies first", "Use a heap or bucket sort"],
+    "tags": ["array", "hash-table", "sorting", "heap"]
+  },
+  {
+    "id": "product-of-array-except-self",
+    "title": "Product of Array Except Self",
+    "slug": "product-of-array-except-self",
+    "difficulty": "Medium",
+    "pattern": "Arrays & Hashing",
+    "description": "Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i].\n\nThe product of any prefix or suffix of nums is guaranteed to fit in a 32-bit integer.\n\nYou must write an algorithm that runs in O(n) time and without using the division operation.",
+    "constraints": "- 2 <= nums.length <= 10^5\n- -30 <= nums[i] <= 30",
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "[24,12,8,6]"
+      }
+    ],
+    "hints": ["Calculate prefix products", "Calculate suffix products"],
+    "tags": ["array", "prefix-sum"]
+  },
+  {
+    "id": "valid-palindrome",
+    "title": "Valid Palindrome",
+    "slug": "valid-palindrome",
+    "difficulty": "Easy",
+    "pattern": "Two Pointers",
+    "description": "A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.\n\nGiven a string s, return true if it is a palindrome, or false otherwise.",
+    "constraints": "- 1 <= s.length <= 2 * 10^5",
+    "examples": [
+      {
+        "input": "s = \"A man, a plan, a canal: Panama\"",
+        "output": "true"
+      }
+    ],
+    "hints": ["Use two pointers starting from both ends", "Skip non-alphanumeric characters"],
+    "tags": ["two-pointers", "string"]
+  },
+  {
+    "id": "3sum",
+    "title": "3Sum",
+    "slug": "3sum",
+    "difficulty": "Medium",
+    "pattern": "Two Pointers",
+    "description": "Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0.\n\nNotice that the solution set must not contain duplicate triplets.",
+    "constraints": "- 3 <= nums.length <= 3000\n- -10^5 <= nums[i] <= 10^5",
+    "examples": [
+      {
+        "input": "nums = [-1,0,1,2,-1,-4]",
+        "output": "[[-1,-1,2],[-1,0,1]]"
+      }
+    ],
+    "hints": ["Sort the array first", "Fix one number and solve 2Sum for the rest"],
+    "tags": ["array", "two-pointers", "sorting"]
+  },
+  {
+    "id": "container-with-most-water",
+    "title": "Container With Most Water",
+    "slug": "container-with-most-water",
+    "difficulty": "Medium",
+    "pattern": "Two Pointers",
+    "description": "You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]).\n\nFind two lines that together with the x-axis form a container, such that the container contains the most water.\n\nReturn the maximum amount of water a container can store.",
+    "constraints": "- n == height.length\n- 2 <= n <= 10^5",
+    "examples": [
+      {
+        "input": "height = [1,8,6,2,5,4,8,3,7]",
+        "output": "49"
+      }
+    ],
+    "hints": [
+      "Start with max width (first and last lines)",
+      "Move the pointer with smaller height inward"
+    ],
+    "tags": ["array", "two-pointers", "greedy"]
+  },
+  {
+    "id": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "difficulty": "Medium",
+    "pattern": "Sliding Window",
+    "description": "Given a string s, find the length of the longest substring without repeating characters.",
+    "constraints": "- 0 <= s.length <= 5 * 10^4",
+    "examples": [
+      {
+        "input": "s = \"abcabcbb\"",
+        "output": "3"
+      }
+    ],
+    "hints": ["Use a sliding window", "Use a set to track characters in the current window"],
+    "tags": ["hash-table", "string", "sliding-window"]
+  },
+  {
+    "id": "min-stack",
+    "title": "Min Stack",
+    "slug": "min-stack",
+    "difficulty": "Medium",
+    "pattern": "Stack",
+    "description": "Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.",
+    "constraints": "- Methods pop, top and getMin operations will always be called on non-empty stacks.",
+    "examples": [],
+    "hints": ["Use an extra stack to keep track of minimums"],
+    "tags": ["stack", "design"]
+  },
+  {
+    "id": "number-of-islands",
+    "title": "Number of Islands",
+    "slug": "number-of-islands",
+    "difficulty": "Medium",
+    "pattern": "Graphs",
+    "description": "Given an m x n 2D binary grid grid which represents a map of '1's (land) and '0's (water), return the number of islands.\n\nAn island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are all surrounded by water.",
+    "constraints": "- m == grid.length\n- n == grid[i].length",
+    "examples": [
+      {
+        "input": "grid = [[\"1\",\"1\",\"1\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"0\",\"0\"]]",
+        "output": "1"
+      }
+    ],
+    "hints": [
+      "Iterate through the grid",
+      "When you see a '1', increment count and BFS/DFS to mark connected land"
+    ],
+    "tags": ["array", "dfs", "bfs", "union-find"]
+  },
+  {
+    "id": "invert-binary-tree",
+    "title": "Invert Binary Tree",
+    "slug": "invert-binary-tree",
+    "difficulty": "Easy",
+    "pattern": "Trees",
+    "description": "Given the root of a binary tree, invert the tree, and return its root.",
+    "constraints": "- The number of nodes in the tree is in the range [0, 100].",
+    "examples": [
+      {
+        "input": "root = [4,2,7,1,3,6,9]",
+        "output": "[4,7,2,9,6,3,1]"
+      }
+    ],
+    "hints": ["Swap left and right children", "Recursively invert subtrees"],
+    "tags": ["tree", "dfs", "bfs", "binary-tree"]
+  },
+  {
+    "id": "evaluate-reverse-polish-notation",
+    "title": "Evaluate Reverse Polish Notation",
+    "slug": "evaluate-reverse-polish-notation",
+    "difficulty": "Medium",
+    "pattern": "Stack",
+    "description": "Evaluate the value of an arithmetic expression in Reverse Polish Notation. Valid operators are +, -, *, and /. Each operand may be an integer or another expression. Note that division between two integers should truncate toward zero.",
+    "constraints": "- 1 <= tokens.length <= 10^4",
+    "examples": [
+      {
+        "input": "tokens = [\"2\",\"1\",\"+\",\"3\",\"*\"]",
+        "output": "9"
+      }
+    ],
+    "hints": ["Use a stack", "Push numbers, pop two for operators"],
+    "tags": ["array", "math", "stack"]
+  },
+  {
+    "id": "generate-parentheses",
+    "title": "Generate Parentheses",
+    "slug": "generate-parentheses",
+    "difficulty": "Medium",
+    "pattern": "Stack",
+    "description": "Given n pairs of parentheses, write a function to generate all combinations of well-formed parentheses.",
+    "constraints": "- 1 <= n <= 8",
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "[\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]"
+      }
+    ],
+    "hints": ["Use backtracking", "Keep track of open and closed counts"],
+    "tags": ["string", "dynamic-programming", "backtracking"]
+  },
+  {
+    "id": "daily-temperatures",
+    "title": "Daily Temperatures",
+    "slug": "daily-temperatures",
+    "difficulty": "Medium",
+    "pattern": "Stack",
+    "description": "Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0.",
+    "constraints": "- 1 <= temperatures.length <= 10^5",
+    "examples": [
+      {
+        "input": "temperatures = [73,74,75,71,69,72,76,73]",
+        "output": "[1,1,4,2,1,1,0,0]"
+      }
+    ],
+    "hints": ["Use a monotonic decreasing stack", "Store indices in the stack"],
+    "tags": ["array", "stack", "monotonic-stack"]
+  },
+  {
+    "id": "search-a-2d-matrix",
+    "title": "Search a 2D Matrix",
+    "slug": "search-a-2d-matrix",
+    "difficulty": "Medium",
+    "pattern": "Binary Search",
+    "description": "Write an efficient algorithm that searches for a value target in an m x n integer matrix matrix. This matrix has the following properties:\nIntegers in each row are sorted from left to right.\nThe first integer of each row is greater than the last integer of the previous row.",
+    "constraints": "- m == matrix.length\n- n == matrix[i].length",
+    "examples": [
+      {
+        "input": "matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3",
+        "output": "true"
+      }
+    ],
+    "hints": [
+      "Treat the 2D matrix as a flattened sorted array",
+      "Use binary search with coordinate mapping"
+    ],
+    "tags": ["array", "binary-search", "matrix"]
+  },
+  {
+    "id": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "slug": "koko-eating-bananas",
+    "difficulty": "Medium",
+    "pattern": "Binary Search",
+    "description": "Koko loves to eat bananas. There are n piles of bananas, the ith pile has piles[i] bananas. The guards have gone and will come back in h hours.\n\nKoko can decide her bananas-per-hour eating speed of k. Each hour, she chooses some pile of bananas and eats k bananas from that pile. If the pile has less than k bananas, she eats all of them instead and will not eat any more bananas during this hour.\n\nReturn the minimum integer k such that she can eat all the bananas within h hours.",
+    "constraints": "- 1 <= piles.length <= 10^4\n- piles.length <= h <= 10^9",
+    "examples": [
+      {
+        "input": "piles = [3,6,7,11], h = 8",
+        "output": "4"
+      }
+    ],
+    "hints": ["Binary search on the speed k", "Range of k is [1, max(piles)]"],
+    "tags": ["array", "binary-search"]
+  },
+  {
+    "id": "find-minimum-in-rotated-sorted-array",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "slug": "find-minimum-in-rotated-sorted-array",
+    "difficulty": "Medium",
+    "pattern": "Binary Search",
+    "description": "Suppose an array of length n sorted in ascending order is rotated between 1 and n times. Given the sorted rotated array nums of unique elements, return the minimum element of this array.",
+    "constraints": "- 1 <= nums.length <= 5000",
+    "examples": [
+      {
+        "input": "nums = [3,4,5,1,2]",
+        "output": "1"
+      }
+    ],
+    "hints": ["Use binary search", "Compare mid with right to determine which half is sorted"],
+    "tags": ["array", "binary-search"]
+  },
+  {
+    "id": "remove-nth-node-from-end-of-list",
+    "title": "Remove Nth Node From End of List",
+    "slug": "remove-nth-node-from-end-of-list",
+    "difficulty": "Medium",
+    "pattern": "Linked Lists",
+    "description": "Given the head of a linked list, remove the nth node from the end of the list and return its head.",
+    "constraints": "- The number of nodes in the list is sz.",
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5], n = 2",
+        "output": "[1,2,3,5]"
+      }
+    ],
+    "hints": ["Use two pointers", "Move fast pointer n steps ahead, then move both"],
+    "tags": ["linked-list", "two-pointers"]
+  },
+  {
+    "id": "reorder-list",
+    "title": "Reorder List",
+    "slug": "reorder-list",
+    "difficulty": "Medium",
+    "pattern": "Linked Lists",
+    "description": "You are given the head of a singly linked-list. The list can be represented as: L0 → L1 → … → Ln - 1 → Ln\nReorder the list to be on the following form: L0 → Ln → L1 → Ln - 1 → L2 → Ln - 2 → …",
+    "constraints": "- 1 <= number of nodes <= 5 * 10^4",
+    "examples": [
+      {
+        "input": "head = [1,2,3,4]",
+        "output": "[1,4,2,3]"
+      }
+    ],
+    "hints": ["Find middle", "Reverse second half", "Merge two halves"],
+    "tags": ["linked-list", "two-pointers", "stack", "recursion"]
+  },
+  {
+    "id": "linked-list-cycle",
+    "title": "Linked List Cycle",
+    "slug": "linked-list-cycle",
+    "difficulty": "Easy",
+    "pattern": "Linked Lists",
+    "description": "Given head, the head of a linked list, determine if the linked list has a cycle in it.",
+    "constraints": "- The number of nodes in the list is in the range [0, 10^4].",
+    "examples": [
+      {
+        "input": "head = [3,2,0,-4], pos = 1",
+        "output": "true"
+      }
+    ],
+    "hints": ["Use Floyd's Cycle Finding Algorithm (Tortoise and Hare)"],
+    "tags": ["hash-table", "linked-list", "two-pointers"]
+  },
+  {
+    "id": "maximum-depth-of-binary-tree",
+    "title": "Maximum Depth of Binary Tree",
+    "slug": "maximum-depth-of-binary-tree",
+    "difficulty": "Easy",
+    "pattern": "Trees",
+    "description": "Given the root of a binary tree, return its maximum depth.",
+    "constraints": "- The number of nodes in the tree is in the range [0, 10^4].",
+    "examples": [
+      {
+        "input": "root = [3,9,20,null,null,15,7]",
+        "output": "3"
+      }
+    ],
+    "hints": ["Use recursion (DFS) or iteration (BFS)"],
+    "tags": ["tree", "dfs", "bfs", "binary-tree"]
+  },
+  {
+    "id": "same-tree",
+    "title": "Same Tree",
+    "slug": "same-tree",
+    "difficulty": "Easy",
+    "pattern": "Trees",
+    "description": "Given the roots of two binary trees p and q, write a function to check if they are the same or not.",
+    "constraints": "- The number of nodes in both trees is in the range [0, 100].",
+    "examples": [
+      {
+        "input": "p = [1,2,3], q = [1,2,3]",
+        "output": "true"
+      }
+    ],
+    "hints": [
+      "Check if current nodes are null or equal",
+      "Recursively check left and right subtrees"
+    ],
+    "tags": ["tree", "dfs", "bfs", "binary-tree"]
+  },
+  {
+    "id": "subtree-of-another-tree",
+    "title": "Subtree of Another Tree",
+    "slug": "subtree-of-another-tree",
+    "difficulty": "Easy",
+    "pattern": "Trees",
+    "description": "Given the roots of two binary trees root and subRoot, return true if there is a subtree of root with the same structure and node values of subRoot and false otherwise.",
+    "constraints": "- The number of nodes in the root tree is in the range [1, 2000].",
+    "examples": [
+      {
+        "input": "root = [3,4,5,1,2], subRoot = [4,1,2]",
+        "output": "true"
+      }
+    ],
+    "hints": [
+      "Use the IsSameTree helper function",
+      "Check if subRoot is same as root or a subtree of left/right"
+    ],
+    "tags": ["tree", "dfs", "binary-tree", "hash-function"]
+  },
+  {
+    "id": "lowest-common-ancestor-of-a-binary-search-tree",
+    "title": "Lowest Common Ancestor of a Binary Search Tree",
+    "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+    "difficulty": "Easy",
+    "pattern": "Trees",
+    "description": "Given a binary search tree (BST), find the lowest common ancestor (LCA) node of two given nodes in the BST.",
+    "constraints": "- The number of nodes in the tree is in the range [2, 10^5].",
+    "examples": [
+      {
+        "input": "root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8",
+        "output": "6"
+      }
+    ],
+    "hints": ["Use BST property: left < root < right"],
+    "tags": ["tree", "dfs", "binary-search-tree", "binary-tree"]
+  },
+  {
+    "id": "binary-tree-level-order-traversal",
+    "title": "Binary Tree Level Order Traversal",
+    "slug": "binary-tree-level-order-traversal",
+    "difficulty": "Medium",
+    "pattern": "Trees",
+    "description": "Given the root of a binary tree, return the level order traversal of its nodes' values. (i.e., from left to right, level by level).",
+    "constraints": "- The number of nodes in the tree is in the range [0, 2000].",
+    "examples": [
+      {
+        "input": "root = [3,9,20,null,null,15,7]",
+        "output": "[[3],[9,20],[15,7]]"
+      }
+    ],
+    "hints": ["Use BFS with a queue", "Process nodes level by level"],
+    "tags": ["tree", "bfs", "binary-tree"]
+  },
+  {
+    "id": "validate-binary-search-tree",
+    "title": "Validate Binary Search Tree",
+    "slug": "validate-binary-search-tree",
+    "difficulty": "Medium",
+    "pattern": "Trees",
+    "description": "Given the root of a binary tree, determine if it is a valid binary search tree (BST).",
+    "constraints": "- The number of nodes in the tree is in the range [1, 10^4].",
+    "examples": [
+      {
+        "input": "root = [2,1,3]",
+        "output": "true"
+      }
+    ],
+    "hints": ["Use recursion with min/max boundaries"],
+    "tags": ["tree", "dfs", "binary-search-tree", "binary-tree"]
+  },
+  {
+    "id": "kth-smallest-element-in-a-bst",
+    "title": "Kth Smallest Element in a BST",
+    "slug": "kth-smallest-element-in-a-bst",
+    "difficulty": "Medium",
+    "pattern": "Trees",
+    "description": "Given the root of a binary search tree, and an integer k, return the kth smallest value (1-indexed) of all the values of the nodes in the tree.",
+    "constraints": "- The number of nodes in the tree is n.",
+    "examples": [
+      {
+        "input": "root = [3,1,4,null,2], k = 1",
+        "output": "1"
+      }
+    ],
+    "hints": ["Inorder traversal of a BST gives sorted values"],
+    "tags": ["tree", "dfs", "binary-search-tree", "binary-tree"]
+  },
+  {
+    "id": "max-area-of-island",
+    "title": "Max Area of Island",
+    "slug": "max-area-of-island",
+    "difficulty": "Medium",
+    "pattern": "Graphs",
+    "description": "You are given an m x n binary matrix grid. An island is a group of 1s (representing land) connected 4-directionally (horizontal or vertical). You may assume all four edges of the grid are surrounded by water.\n\nThe area of an island is the number of cells with a value 1 in the island.\n\nReturn the maximum area of an island in grid. If there is no island, return 0.",
+    "constraints": "- m == grid.length\n- n == grid[i].length",
+    "examples": [
+      {
+        "input": "grid = [[0,0,1,0,0,0,0,1,0,0,0,0,0],...]",
+        "output": "6"
+      }
+    ],
+    "hints": ["DFS or BFS to find area of each island", "Track visited cells"],
+    "tags": ["array", "dfs", "bfs", "union-find", "matrix"]
+  },
+  {
+    "id": "clone-graph",
+    "title": "Clone Graph",
+    "slug": "clone-graph",
+    "difficulty": "Medium",
+    "pattern": "Graphs",
+    "description": "Given a reference of a node in a connected undirected graph.\n\nReturn a deep copy (clone) of the graph.",
+    "constraints": "- The number of nodes in the graph is in the range [0, 100].",
+    "examples": [
+      {
+        "input": "adjList = [[2,4],[1,3],[2,4],[1,3]]",
+        "output": "[[2,4],[1,3],[2,4],[1,3]]"
+      }
+    ],
+    "hints": ["Use a hash map to track visited/cloned nodes"],
+    "tags": ["hash-table", "dfs", "bfs", "graph"]
+  },
+  {
+    "id": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "slug": "rotting-oranges",
+    "difficulty": "Medium",
+    "pattern": "Graphs",
+    "description": "You are given an m x n grid where each cell can have one of three values:\n- 0 representing an empty cell,\n- 1 representing a fresh orange, or\n- 2 representing a rotten orange.\n\nEvery minute, any fresh orange that is 4-directionally adjacent to a rotten orange becomes rotten.\n\nReturn the minimum number of minutes that must elapse until no cell has a fresh orange. If this is impossible, return -1.",
+    "constraints": "- m == grid.length\n- n == grid[i].length",
+    "examples": [
+      {
+        "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
+        "output": "4"
+      }
+    ],
+    "hints": ["Multi-source BFS", "Start BFS from all rotten oranges at t=0"],
+    "tags": ["array", "bfs", "matrix"]
+  },
+  {
+    "id": "course-schedule",
+    "title": "Course Schedule",
+    "slug": "course-schedule",
+    "difficulty": "Medium",
+    "pattern": "Graphs",
+    "description": "There are a total of numCourses courses you have to take, labeled from 0 to numCourses - 1. You are given an array prerequisites where prerequisites[i] = [ai, bi] indicates that you must take course bi first if you want to take course ai.\n\nReturn true if you can finish all courses. Otherwise, return false.",
+    "constraints": "- 1 <= numCourses <= 2000",
+    "examples": [
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0]]",
+        "output": "true"
+      }
+    ],
+    "hints": ["Detect cycle in directed graph", "Use Topological Sort (Kahn's Algorithm)"],
+    "tags": ["dfs", "bfs", "graph", "topological-sort"]
+  },
+  {
+    "id": "longest-repeating-character-replacement",
+    "title": "Longest Repeating Character Replacement",
+    "slug": "longest-repeating-character-replacement",
+    "difficulty": "Medium",
+    "pattern": "Sliding Window",
+    "description": "You are given a string s and an integer k. You can choose any character of the string and change it to any other uppercase English character. You can perform this operation at most k times.\nReturn the length of the longest substring containing the same letter you can get after performing the above operations.",
+    "constraints": "- 1 <= s.length <= 10^5",
+    "examples": [
+      {
+        "input": "s = \"ABAB\", k = 2",
+        "output": "4"
+      }
+    ],
+    "hints": ["Use sliding window", "Track max frequency count in current window"],
+    "tags": ["hash-table", "string", "sliding-window"]
+  },
+  {
+    "id": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "slug": "minimum-window-substring",
+    "difficulty": "Hard",
+    "pattern": "Sliding Window",
+    "description": "Given two strings s and t of lengths m and n respectively, return the minimum window substring of s such that every character in t (including duplicates) is included in the window. If there is no such substring, return the empty string \"\".",
+    "constraints": "- m, n <= 10^5",
+    "examples": [
+      {
+        "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+        "output": "\"BANC\""
+      }
+    ],
+    "hints": ["Use two pointers with a frequency map", "Shrink window when condition meets"],
+    "tags": ["hash-table", "string", "sliding-window"]
+  },
+  {
+    "id": "largest-rectangle-in-histogram",
+    "title": "Largest Rectangle in Histogram",
+    "slug": "largest-rectangle-in-histogram",
+    "difficulty": "Hard",
+    "pattern": "Stack",
+    "description": "Given an array of integers heights representing the histogram's bar height where the width of each bar is 1, return the area of the largest rectangle in the histogram.",
+    "constraints": "- 1 <= heights.length <= 10^5",
+    "examples": [
+      {
+        "input": "heights = [2,1,5,6,2,3]",
+        "output": "10"
+      }
+    ],
+    "hints": ["Use a monotonic increasing stack", "Calculate area for each popped bar"],
+    "tags": ["array", "stack", "monotonic-stack"]
+  },
+  {
+    "id": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "slug": "merge-k-sorted-lists",
+    "difficulty": "Hard",
+    "pattern": "Heap / Priority Queue",
+    "description": "You are given an array of k linked-lists lists, each linked-list is sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.",
+    "constraints": "- k == lists.length\n- 0 <= k <= 10^4",
+    "examples": [
+      {
+        "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+        "output": "[1,1,2,3,4,4,5,6]"
+      }
+    ],
+    "hints": ["Result is still sorted", "Use Min Heap to find smallest node efficiently"],
+    "tags": ["linked-list", "divide-and-conquer", "heap"]
+  },
+  {
+    "id": "construct-binary-tree-from-preorder-and-inorder-traversal",
+    "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+    "difficulty": "Medium",
+    "pattern": "Trees",
+    "description": "Given two integer arrays preorder and inorder where preorder is the preorder traversal of a binary tree and inorder is the inorder traversal of the same tree, construct and return the binary tree.",
+    "constraints": "- preorder and inorder consist of unique values.",
+    "examples": [
+      {
+        "input": "preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]",
+        "output": "[3,9,20,null,null,15,7]"
+      }
+    ],
+    "hints": [
+      "First element of preorder is root",
+      "Find root in inorder to split left/right subtrees"
+    ],
+    "tags": ["array", "hash-table", "divide-and-conquer", "tree", "binary-tree"]
+  },
+  {
+    "id": "binary-tree-maximum-path-sum",
+    "title": "Binary Tree Maximum Path Sum",
+    "slug": "binary-tree-maximum-path-sum",
+    "difficulty": "Hard",
+    "pattern": "Trees",
+    "description": "A path in a binary tree is a sequence of nodes where each pair of adjacent nodes in the sequence has an edge connecting them. The path must contain at least one node and does not need to go through the root. Given the root of a binary tree, return the maximum path sum of any non-empty path.",
+    "constraints": "- The number of nodes in the tree is in the range [1, 3 * 10^4].",
+    "examples": [
+      {
+        "input": "root = [-10,9,20,null,null,15,7]",
+        "output": "42"
+      }
+    ],
+    "hints": ["Use recursion", "For each node, compute max gain from left and right"],
+    "tags": ["dynamic-programming", "tree", "dfs", "binary-tree"]
+  },
+  {
+    "id": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "slug": "serialize-and-deserialize-binary-tree",
+    "difficulty": "Hard",
+    "pattern": "Trees",
+    "description": "Design an algorithm to serialize and deserialize a binary tree. There is no restriction on how your serialization/deserialization algorithm should work. You just need to ensure that a binary tree can be serialized to a string and this string can be deserialized to the original tree structure.",
+    "constraints": "- The number of nodes in the tree is in the range [0, 10^4].",
+    "examples": [
+      {
+        "input": "root = [1,2,3,null,null,4,5]",
+        "output": "[1,2,3,null,null,4,5]"
+      }
+    ],
+    "hints": ["Use Preorder traversal (DFS) or Level Order (BFS)", "Handle nulls explicitly"],
+    "tags": ["string", "tree", "dfs", "bfs", "design", "binary-tree"]
+  },
+  {
+    "id": "implement-trie-prefix-tree",
+    "title": "Implement Trie (Prefix Tree)",
+    "slug": "implement-trie-prefix-tree",
+    "difficulty": "Medium",
+    "pattern": "Tries",
+    "description": "A trie (pronounced as \"try\") or prefix tree is a tree data structure used to efficiently store and retrieve keys in a dataset of strings. There are various applications of this data structure, such as autocomplete and spellchecker. Implement the Trie class.",
+    "constraints": "- 1 <= word.length <= 2000",
+    "examples": [],
+    "hints": ["Each node should contain a map to children and isEnd boolean"],
+    "tags": ["hash-table", "string", "design", "trie"]
+  },
+  {
+    "id": "design-add-and-search-words-data-structure",
+    "title": "Design Add and Search Words Data Structure",
+    "slug": "design-add-and-search-words-data-structure",
+    "difficulty": "Medium",
+    "pattern": "Tries",
+    "description": "Design a data structure that supports adding new words and finding if a string matches any previously added string. Word search supports '.' which can match any letter.",
+    "constraints": "- 1 <= word.length <= 25",
+    "examples": [],
+    "hints": ["Use Trie", "Use DFS for dot matching to check all children"],
+    "tags": ["string", "dfs", "design", "trie"]
+  },
+  {
+    "id": "word-search-ii",
+    "title": "Word Search II",
+    "slug": "word-search-ii",
+    "difficulty": "Hard",
+    "pattern": "Tries",
+    "description": "Given an m x n board of characters and a list of strings words, return all words on the board. Each word must be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once in a word.",
+    "constraints": "- m == board.length, n == board[i].length",
+    "examples": [
+      {
+        "input": "board = [[\"o\",\"a\",\"a\",\"n\"],...], words = [\"oath\",\"pea\",\"eat\",\"rain\"]",
+        "output": "[\"eat\",\"oath\"]"
+      }
+    ],
+    "hints": ["Store words in a Trie", "Backtracking (DFS) on the grid matched with Trie nodes"],
+    "tags": ["array", "string", "backtracking", "trie", "matrix"]
+  },
+  {
+    "id": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "slug": "find-median-from-data-stream",
+    "difficulty": "Hard",
+    "pattern": "Heap / Priority Queue",
+    "description": "The median is the middle value in an ordered integer list. Implement the MedianFinder class: addNum(int num) adds the integer num from the data stream to the data structure. findMedian() returns the median of all elements so far.",
+    "constraints": "- -10^5 <= num <= 10^5",
+    "examples": [],
+    "hints": ["Use two heaps: max-heap for first half, min-heap for second half"],
+    "tags": ["two-pointers", "design", "sorting", "heap", "data-stream"]
+  },
+  {
+    "id": "pacific-atlantic-water-flow",
+    "title": "Pacific Atlantic Water Flow",
+    "slug": "pacific-atlantic-water-flow",
+    "difficulty": "Medium",
+    "pattern": "Graphs",
+    "description": "There is an m x n rectangular island that borders both the Pacific Ocean and Atlantic Ocean. The Pacific Ocean touches the island's left and top edges, and the Atlantic Ocean touches the island's right and bottom edges. Return a 2D list of grid coordinates result where result[i] = [ri, ci] denotes that rain water can flow from cell (ri, ci) to both the Pacific and Atlantic oceans.",
+    "constraints": "- m == heights.length",
+    "examples": [
+      {
+        "input": "heights = [[1,2,2,3,5],...]",
+        "output": "[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]"
+      }
+    ],
+    "hints": [
+      "Flow water backwards from oceans",
+      "Two sets: reachable from Pacific, reachable from Atlantic"
+    ],
+    "tags": ["array", "dfs", "bfs", "matrix"]
+  },
+  {
+    "id": "surrounded-regions",
+    "title": "Surrounded Regions",
+    "slug": "surrounded-regions",
+    "difficulty": "Medium",
+    "pattern": "Graphs",
+    "description": "Given an m x n matrix board containing 'X' and 'O', capture all regions that are 4-directionally surrounded by 'X'. A region is captured by flipping all 'O's into 'X's in that surrounded region.",
+    "constraints": "- m == board.length",
+    "examples": [
+      {
+        "input": "board = [[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"O\",\"O\",\"X\"],...]",
+        "output": "[[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\",\"X\"],...]"
+      }
+    ],
+    "hints": [
+      "Identify 'O's connected to border (cannot be captured)",
+      "Run DFS/BFS from border 'O's"
+    ],
+    "tags": ["array", "dfs", "bfs", "union-find", "matrix"]
+  },
+  {
+    "id": "house-robber",
+    "title": "House Robber",
+    "slug": "house-robber",
+    "difficulty": "Medium",
+    "pattern": "1D Dynamic Programming",
+    "description": "You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, the only constraint stopping you from robbing each of them is that adjacent houses have security systems connected and it will automatically contact the police if two adjacent houses were broken into on the same night. Return the maximum amount of money you can rob tonight without alerting the police.",
+    "constraints": "- 1 <= nums.length <= 100",
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1]",
+        "output": "4"
+      }
+    ],
+    "hints": ["dp[i] = max(dp[i-1], nums[i] + dp[i-2])"],
+    "tags": ["array", "dynamic-programming"]
+  },
+  {
+    "id": "house-robber-ii",
+    "title": "House Robber II",
+    "slug": "house-robber-ii",
+    "difficulty": "Medium",
+    "pattern": "1D Dynamic Programming",
+    "description": "You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed. All houses at this place are arranged in a circle. Return the maximum amount of money you can rob tonight without alerting the police.",
+    "constraints": "- 1 <= nums.length <= 100",
+    "examples": [
+      {
+        "input": "nums = [2,3,2]",
+        "output": "3"
+      }
+    ],
+    "hints": ["Break circle into two linear problems: 0 to n-2 and 1 to n-1"],
+    "tags": ["array", "dynamic-programming"]
+  },
+  {
+    "id": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "slug": "longest-palindromic-substring",
+    "difficulty": "Medium",
+    "pattern": "1D Dynamic Programming",
+    "description": "Given a string s, return the longest palindromic substring in s.",
+    "constraints": "- 1 <= s.length <= 1000",
+    "examples": [
+      {
+        "input": "s = \"babad\"",
+        "output": "\"bab\""
+      }
+    ],
+    "hints": ["Expand around center", "Consider both odd and even length centers"],
+    "tags": ["string", "dynamic-programming"]
+  },
+  {
+    "id": "palindromic-substrings",
+    "title": "Palindromic Substrings",
+    "slug": "palindromic-substrings",
+    "difficulty": "Medium",
+    "pattern": "1D Dynamic Programming",
+    "description": "Given a string s, return the number of palindromic substrings in it.",
+    "constraints": "- 1 <= s.length <= 1000",
+    "examples": [
+      {
+        "input": "s = \"abc\"",
+        "output": "3"
+      }
+    ],
+    "hints": ["Expand around center for each index"],
+    "tags": ["string", "dynamic-programming"]
+  },
+  {
+    "id": "decode-ways",
+    "title": "Decode Ways",
+    "slug": "decode-ways",
+    "difficulty": "Medium",
+    "pattern": "1D Dynamic Programming",
+    "description": "A message containing letters from A-Z can be encoded into numbers using the mapping 'A' -> \"1\", 'B' -> \"2\", ... 'Z' -> \"26\". Given a string s containing only digits, return the number of ways to decode it.",
+    "constraints": "- 1 <= s.length <= 100",
+    "examples": [
+      {
+        "input": "s = \"12\"",
+        "output": "2"
+      }
+    ],
+    "hints": ["dp[i] depends on single digit validity (s[i]) and two digit validity (s[i-1:i+1])"],
+    "tags": ["string", "dynamic-programming"]
+  },
+  {
+    "id": "coin-change",
+    "title": "Coin Change",
+    "slug": "coin-change",
+    "difficulty": "Medium",
+    "pattern": "1D Dynamic Programming",
+    "description": "You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money. Return the fewest number of coins that you need to make up that amount. If that amount cannot be made up by any combination of the coins, return -1.",
+    "constraints": "- 1 <= coins.length <= 12",
+    "examples": [
+      {
+        "input": "coins = [1,2,5], amount = 11",
+        "output": "3"
+      }
+    ],
+    "hints": ["Unbounded knapsack", "dp[i] = min(dp[i], dp[i-coin] + 1)"],
+    "tags": ["array", "dynamic-programming", "breadth-first-search"]
+  },
+  {
+    "id": "jump-game",
+    "title": "Jump Game",
+    "slug": "jump-game",
+    "difficulty": "Medium",
+    "pattern": "Greedy",
+    "description": "You are given an integer array nums. You are initially positioned at the array's first index, and each element in the array represents your maximum jump length at that position. Return true if you can reach the last index, or false otherwise.",
+    "constraints": "- 1 <= nums.length <= 10^4",
+    "examples": [
+      {
+        "input": "nums = [2,3,1,1,4]",
+        "output": "true"
+      }
+    ],
+    "hints": ["Track maximum reachable index"],
+    "tags": ["array", "dynamic-programming", "greedy"]
+  },
+  {
+    "id": "insert-interval",
+    "title": "Insert Interval",
+    "slug": "insert-interval",
+    "difficulty": "Medium",
+    "pattern": "Intervals",
+    "description": "You are given an array of non-overlapping intervals intervals where intervals[i] = [starti, endi] represent the start and the end of the ith interval and intervals is sorted in ascending order by starti. You are also given an interval newInterval = [start, end] that represents the start and end of another interval. Insert newInterval into intervals such that intervals is still sorted in ascending order and intervals still does not have any overlapping intervals (merge overlapping intervals if necessary).",
+    "constraints": "- 0 <= intervals.length <= 10^4",
+    "examples": [
+      {
+        "input": "intervals = [[1,3],[6,9]], newInterval = [2,5]",
+        "output": "[[1,5],[6,9]]"
+      }
+    ],
+    "hints": [
+      "Add all intervals ending before newInterval",
+      "Merge overlapping with newInterval",
+      "Add remaining"
+    ],
+    "tags": ["array", "sorting"]
+  },
+  {
+    "id": "merge-intervals",
+    "title": "Merge Intervals",
+    "slug": "merge-intervals",
+    "difficulty": "Medium",
+    "pattern": "Intervals",
+    "description": "Given an array of intervals where intervals[i] = [starti, endi], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input.",
+    "constraints": "- 1 <= intervals.length <= 10^4",
+    "examples": [
+      {
+        "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+        "output": "[[1,6],[8,10],[15,18]]"
+      }
+    ],
+    "hints": ["Sort by start time", "Iterate and merge if starts <= prev end"],
+    "tags": ["array", "sorting"]
+  },
+  {
+    "id": "rotate-image",
+    "title": "Rotate Image",
+    "slug": "rotate-image",
+    "difficulty": "Medium",
+    "pattern": "Math & Geometry",
+    "description": "You are given an n x n 2D matrix representing an image, rotate the image by 90 degrees (clockwise). You have to rotate the image in-place, which means you have to modify the input 2D matrix directly. DO NOT allocate another 2D matrix and do the rotation.",
+    "constraints": "- n == matrix.length == matrix[i].length",
+    "examples": [
+      {
+        "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "[[7,4,1],[8,5,2],[9,6,3]]"
+      }
+    ],
+    "hints": ["Transpose matrix (rows -> cols)", "Reverse each row"],
+    "tags": ["array", "math", "matrix"]
+  },
+  {
+    "id": "number-of-1-bits",
+    "title": "Number of 1 Bits",
+    "slug": "number-of-1-bits",
+    "difficulty": "Easy",
+    "pattern": "Bit Manipulation",
+    "description": "Write a function that takes an unsigned integer and returns the number of '1' bits it has (also known as the Hamming weight).",
+    "constraints": "- n is a binary string of length 32.",
+    "examples": [
+      {
+        "input": "n = 00000000000000000000000000001011",
+        "output": "3"
+      }
+    ],
+    "hints": ["n & (n-1) drops the lowest set bit"],
+    "tags": ["bit-manipulation"]
+  },
+  {
+    "id": "counting-bits",
+    "title": "Counting Bits",
+    "slug": "counting-bits",
+    "difficulty": "Easy",
+    "pattern": "Bit Manipulation",
+    "description": "Given an integer n, return an array ans of length n + 1 such that for each i (0 <= i <= n), ans[i] is the number of 1's in the binary representation of i.",
+    "constraints": "- 0 <= n <= 10^5",
+    "examples": [
+      {
+        "input": "n = 2",
+        "output": "[0,1,1]"
+      }
+    ],
+    "hints": ["dp[i] = dp[i >> 1] + (i & 1)"],
+    "tags": ["dynamic-programming", "bit-manipulation"]
+  },
+  {
+    "id": "reverse-bits",
+    "title": "Reverse Bits",
+    "slug": "reverse-bits",
+    "difficulty": "Easy",
+    "pattern": "Bit Manipulation",
+    "description": "Reverse bits of a given 32 bits unsigned integer.",
+    "constraints": "- 32 bits",
+    "examples": [
+      {
+        "input": "n = 00000010100101000001111010011100",
+        "output": "964176192 (00111001011110000010100101000000)"
+      }
+    ],
+    "hints": ["Iterate 32 times", "Extract and shift bits"],
+    "tags": ["divide-and-conquer", "bit-manipulation"]
+  }
 ]

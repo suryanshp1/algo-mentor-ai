@@ -1,8 +1,8 @@
 # 🧠 AlgoMentor AI
 
 > **AI-powered DSA Tutor, Visualizer & Coding Playground with zero deployment cost.**
-> 
-> *Master Data Structures & Algorithms through AI-guided reasoning and visualization, not memorization.*
+>
+> _Master Data Structures & Algorithms through AI-guided reasoning and visualization, not memorization._
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org/)
@@ -31,6 +31,7 @@
 ## 🎯 Vision
 
 AlgoMentor AI is built to democratize high-quality DSA education. Instead of relying on static solutions or expensive courses, we use **Local LLMs (Ollama)** or OpenAI to provide:
+
 1.  **Personalized Explanations**: Like a real tutor sitting next to you.
 2.  **Visual Learning**: Dynamic diagrams for every step.
 3.  **Pattern Recognition**: Focus on `Sliding Window`, `Two Pointers`, etc., rather than just "solving problems".
@@ -60,7 +61,7 @@ graph TD
     Backend --> DB[(SQLite Database)]
     Backend --> Agent[LangGraph Agent]
     Agent --> LLM[Ollama / OpenAI]
-    
+
     subgraph "AI Logic"
         Agent --> Planner[Solution Planner]
         Agent --> Coder[Code Generator]
@@ -81,40 +82,45 @@ graph TD
 ### Installation
 
 1.  **Clone the repository**
+
     ```bash
     git clone https://github.com/suryanshp1/algo-mentor-ai.git
     cd algo-mentor-ai
     ```
 
 2.  **Install dependencies**
+
     ```bash
     # Install backend deps
     cd backend && npm install
-    
+
     # Install frontend deps
     cd ../frontend && npm install
     ```
 
 3.  **Setup Environment**
+
     ```bash
     # In /backend directory
     cp .env.example .env
     ```
 
 4.  **Start the App**
-    
-    *Option A: Development Mode (Recommended)*
+
+    _Option A: Development Mode (Recommended)_
+
     ```bash
     # Terminal 1: Backend
     cd backend
     npm run dev
-    
+
     # Terminal 2: Frontend
     cd frontend
     npm run dev
     ```
 
-    *Option B: Docker Compose*
+    _Option B: Docker Compose_
+
     ```bash
     docker-compose up
     ```
@@ -152,6 +158,7 @@ algo-mentor-ai/
 You can switch between **Local (Free)** and **Cloud (Paid)** AI providers.
 
 ### 🏠 Local: Ollama (Default)
+
 1.  Install Ollama.
 2.  Pull the coding model:
     ```bash
@@ -160,6 +167,7 @@ You can switch between **Local (Free)** and **Cloud (Paid)** AI providers.
 3.  Ensure Ollama is running (`ollama serve`).
 
 ### ☁️ Cloud: OpenAI
+
 1.  Get your API key from OpenAI.
 2.  Update `backend/.env`:
     ```env

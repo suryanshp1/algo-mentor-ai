@@ -8,20 +8,20 @@ const router = express.Router();
  * Get all patterns
  */
 router.get('/', (req, res) => {
-    try {
-        const patterns = PatternService.getAll();
+  try {
+    const patterns = PatternService.getAll();
 
-        res.json({
-            success: true,
-            data: patterns,
-            count: patterns.length
-        });
-    } catch (error: any) {
-        res.status(500).json({
-            success: false,
-            error: error.message
-        });
-    }
+    res.json({
+      success: true,
+      data: patterns,
+      count: patterns.length,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      error: error.message,
+    });
+  }
 });
 
 /**
@@ -29,26 +29,26 @@ router.get('/', (req, res) => {
  * Get pattern by ID
  */
 router.get('/:id', (req, res) => {
-    try {
-        const pattern = PatternService.getById(req.params.id);
+  try {
+    const pattern = PatternService.getById(req.params.id);
 
-        if (!pattern) {
-            return res.status(404).json({
-                success: false,
-                error: 'Pattern not found'
-            });
-        }
-
-        res.json({
-            success: true,
-            data: pattern
-        });
-    } catch (error: any) {
-        res.status(500).json({
-            success: false,
-            error: error.message
-        });
+    if (!pattern) {
+      return res.status(404).json({
+        success: false,
+        error: 'Pattern not found',
+      });
     }
+
+    res.json({
+      success: true,
+      data: pattern,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      error: error.message,
+    });
+  }
 });
 
 export default router;

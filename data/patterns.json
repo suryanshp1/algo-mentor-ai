@@ -1,216 +1,148 @@
 [
-    {
-        "id": "arrays-hashing",
-        "name": "Arrays & Hashing",
-        "description": "Core data sequences and constant time lookups. The foundation of most interviews.",
-        "keyConcepts": [
-            "Hash Maps",
-            "Prefix Sums",
-            "Frequency Counting",
-            "Subarrays"
-        ],
-        "problemCount": 7
-    },
-    {
-        "id": "two-pointers",
-        "name": "Two Pointers",
-        "description": "Iterating with two references to solve order-based problems efficiently.",
-        "keyConcepts": [
-            "Left & Right Pointers",
-            "Fast & Slow Pointers",
-            "Pair Sum",
-            "In-place Operations"
-        ],
-        "problemCount": 3
-    },
-    {
-        "id": "sliding-window",
-        "name": "Sliding Window",
-        "description": "Converting nested loops into a linear pass by maintaining a dynamic window state.",
-        "keyConcepts": [
-            "Fixed Window",
-            "Dynamic Window",
-            "String Permutations",
-            "Longest/Shortest Subarray"
-        ],
-        "problemCount": 3
-    },
-    {
-        "id": "stack",
-        "name": "Stack",
-        "description": "LIFO structure essential for parsing, nesting, and tracking history.",
-        "keyConcepts": [
-            "Monotonic Stack",
-            "Parentheses Validation",
-            "Daily Temperatures",
-            "Min Stack"
-        ],
-        "problemCount": 6
-    },
-    {
-        "id": "binary-search",
-        "name": "Binary Search",
-        "description": "O(log n) search on sorted data or answer spaces. Key for optimization.",
-        "keyConcepts": [
-            "Standard Search",
-            "Search on Answer",
-            "Rotated Arrays",
-            "2D Matrix"
-        ],
-        "problemCount": 4
-    },
-    {
-        "id": "linked-list",
-        "name": "Linked List",
-        "description": "Node-based structures. Tests pointer manipulation and edge case handling.",
-        "keyConcepts": [
-            "Floyd's Cycle Detection",
-            "Reversal",
-            "Merge Sort",
-            "Dummy Nodes"
-        ],
-        "problemCount": 5
-    },
-    {
-        "id": "trees",
-        "name": "Trees",
-        "description": "Hierarchical data. heavily relies on recursion, DFS, and BFS.",
-        "keyConcepts": [
-            "Invert Tree",
-            "Max Depth",
-            "Level Order Traversal",
-            "LCA",
-            "Validation"
-        ],
-        "problemCount": 11
-    },
-    {
-        "id": "tries",
-        "name": "Tries",
-        "description": "Prefix trees optimized for string search and autocomplete functionality.",
-        "keyConcepts": [
-            "Insert/Search",
-            "Prefix Matching",
-            "Word Search II"
-        ],
-        "problemCount": 3
-    },
-    {
-        "id": "heap-priority-queue",
-        "name": "Heap / Priority Queue",
-        "description": "Efficiently tracking min/max elements. Crucial for 'Top K' problems.",
-        "keyConcepts": [
-            "Kth Largest",
-            "Task Scheduler",
-            "Merge K Lists",
-            "Two Heaps (Median)"
-        ],
-        "problemCount": 2
-    },
-    {
-        "id": "backtracking",
-        "name": "Backtracking",
-        "description": "Brute-force approach exploring all potential solutions (permutations, subsets).",
-        "keyConcepts": [
-            "Subsets",
-            "Combinations",
-            "Permutations",
-            "N-Queens"
-        ],
-        "problemCount": 0
-    },
-    {
-        "id": "graphs",
-        "name": "Graphs",
-        "description": "Modeling connections. Solved via BFS (shortest path) or DFS (connectivity).",
-        "keyConcepts": [
-            "Number of Islands",
-            "Clone Graph",
-            "Course Schedule (Topological Sort)",
-            "Union-Find"
-        ],
-        "problemCount": 7
-    },
-    {
-        "id": "advanced-graphs",
-        "name": "Advanced Graphs",
-        "description": "Complex graph algorithms involving costs, directions, and network flow.",
-        "keyConcepts": [
-            "Dijkstra's Algorithm",
-            "Prim's/Kruskal's",
-            "Cheapest Flights",
-            "Network Delay"
-        ],
-        "problemCount": 0
-    },
-    {
-        "id": "dynamic-programming",
-        "name": "1D Dynamic Programming",
-        "description": "Optimization by caching subproblem results. Linear state dependencies.",
-        "keyConcepts": [
-            "Climbing Stairs",
-            "House Robber",
-            "Coin Change",
-            "LIS"
-        ],
-        "problemCount": 8
-    },
-    {
-        "id": "2d-dynamic-programming",
-        "name": "2D Dynamic Programming",
-        "description": "DP on grids or involving two strings/sequences.",
-        "keyConcepts": [
-            "LCS",
-            "Unique Paths",
-            "Edit Distance",
-            "Interleaving Strings"
-        ],
-        "problemCount": 0
-    },
-    {
-        "id": "greedy",
-        "name": "Greedy",
-        "description": "Locally optimal choices leading to global solutions. Often efficient but tricky to prove.",
-        "keyConcepts": [
-            "Jump Game",
-            "Gas Station",
-            "Hand of Straights"
-        ],
-        "problemCount": 1
-    },
-    {
-        "id": "intervals",
-        "name": "Intervals",
-        "description": "Handling overlapping ranges. Frequent in scheduling and timeline problems.",
-        "keyConcepts": [
-            "Merge Intervals",
-            "Insert Interval",
-            "Non-overlapping Intervals"
-        ],
-        "problemCount": 2
-    },
-    {
-        "id": "math-geometry",
-        "name": "Math & Geometry",
-        "description": "Number theory and spatial logic. Often involves tricks or specific formulas.",
-        "keyConcepts": [
-            "Rotate Image",
-            "Spiral Matrix",
-            "Happy Number",
-            "Pow(x, n)"
-        ],
-        "problemCount": 1
-    },
-    {
-        "id": "bit-manipulation",
-        "name": "Bit Manipulation",
-        "description": "Low-level binary operations. High performance and logic puzzles.",
-        "keyConcepts": [
-            "XOR Tricks",
-            "Counting Bits",
-            "Reverse Bits",
-            "Single Number"
-        ],
-        "problemCount": 3
-    }
+  {
+    "id": "arrays-hashing",
+    "name": "Arrays & Hashing",
+    "description": "Core data sequences and constant time lookups. The foundation of most interviews.",
+    "keyConcepts": ["Hash Maps", "Prefix Sums", "Frequency Counting", "Subarrays"],
+    "problemCount": 7
+  },
+  {
+    "id": "two-pointers",
+    "name": "Two Pointers",
+    "description": "Iterating with two references to solve order-based problems efficiently.",
+    "keyConcepts": [
+      "Left & Right Pointers",
+      "Fast & Slow Pointers",
+      "Pair Sum",
+      "In-place Operations"
+    ],
+    "problemCount": 3
+  },
+  {
+    "id": "sliding-window",
+    "name": "Sliding Window",
+    "description": "Converting nested loops into a linear pass by maintaining a dynamic window state.",
+    "keyConcepts": [
+      "Fixed Window",
+      "Dynamic Window",
+      "String Permutations",
+      "Longest/Shortest Subarray"
+    ],
+    "problemCount": 3
+  },
+  {
+    "id": "stack",
+    "name": "Stack",
+    "description": "LIFO structure essential for parsing, nesting, and tracking history.",
+    "keyConcepts": ["Monotonic Stack", "Parentheses Validation", "Daily Temperatures", "Min Stack"],
+    "problemCount": 6
+  },
+  {
+    "id": "binary-search",
+    "name": "Binary Search",
+    "description": "O(log n) search on sorted data or answer spaces. Key for optimization.",
+    "keyConcepts": ["Standard Search", "Search on Answer", "Rotated Arrays", "2D Matrix"],
+    "problemCount": 4
+  },
+  {
+    "id": "linked-list",
+    "name": "Linked List",
+    "description": "Node-based structures. Tests pointer manipulation and edge case handling.",
+    "keyConcepts": ["Floyd's Cycle Detection", "Reversal", "Merge Sort", "Dummy Nodes"],
+    "problemCount": 5
+  },
+  {
+    "id": "trees",
+    "name": "Trees",
+    "description": "Hierarchical data. heavily relies on recursion, DFS, and BFS.",
+    "keyConcepts": ["Invert Tree", "Max Depth", "Level Order Traversal", "LCA", "Validation"],
+    "problemCount": 11
+  },
+  {
+    "id": "tries",
+    "name": "Tries",
+    "description": "Prefix trees optimized for string search and autocomplete functionality.",
+    "keyConcepts": ["Insert/Search", "Prefix Matching", "Word Search II"],
+    "problemCount": 3
+  },
+  {
+    "id": "heap-priority-queue",
+    "name": "Heap / Priority Queue",
+    "description": "Efficiently tracking min/max elements. Crucial for 'Top K' problems.",
+    "keyConcepts": ["Kth Largest", "Task Scheduler", "Merge K Lists", "Two Heaps (Median)"],
+    "problemCount": 2
+  },
+  {
+    "id": "backtracking",
+    "name": "Backtracking",
+    "description": "Brute-force approach exploring all potential solutions (permutations, subsets).",
+    "keyConcepts": ["Subsets", "Combinations", "Permutations", "N-Queens"],
+    "problemCount": 0
+  },
+  {
+    "id": "graphs",
+    "name": "Graphs",
+    "description": "Modeling connections. Solved via BFS (shortest path) or DFS (connectivity).",
+    "keyConcepts": [
+      "Number of Islands",
+      "Clone Graph",
+      "Course Schedule (Topological Sort)",
+      "Union-Find"
+    ],
+    "problemCount": 7
+  },
+  {
+    "id": "advanced-graphs",
+    "name": "Advanced Graphs",
+    "description": "Complex graph algorithms involving costs, directions, and network flow.",
+    "keyConcepts": [
+      "Dijkstra's Algorithm",
+      "Prim's/Kruskal's",
+      "Cheapest Flights",
+      "Network Delay"
+    ],
+    "problemCount": 0
+  },
+  {
+    "id": "dynamic-programming",
+    "name": "1D Dynamic Programming",
+    "description": "Optimization by caching subproblem results. Linear state dependencies.",
+    "keyConcepts": ["Climbing Stairs", "House Robber", "Coin Change", "LIS"],
+    "problemCount": 8
+  },
+  {
+    "id": "2d-dynamic-programming",
+    "name": "2D Dynamic Programming",
+    "description": "DP on grids or involving two strings/sequences.",
+    "keyConcepts": ["LCS", "Unique Paths", "Edit Distance", "Interleaving Strings"],
+    "problemCount": 0
+  },
+  {
+    "id": "greedy",
+    "name": "Greedy",
+    "description": "Locally optimal choices leading to global solutions. Often efficient but tricky to prove.",
+    "keyConcepts": ["Jump Game", "Gas Station", "Hand of Straights"],
+    "problemCount": 1
+  },
+  {
+    "id": "intervals",
+    "name": "Intervals",
+    "description": "Handling overlapping ranges. Frequent in scheduling and timeline problems.",
+    "keyConcepts": ["Merge Intervals", "Insert Interval", "Non-overlapping Intervals"],
+    "problemCount": 2
+  },
+  {
+    "id": "math-geometry",
+    "name": "Math & Geometry",
+    "description": "Number theory and spatial logic. Often involves tricks or specific formulas.",
+    "keyConcepts": ["Rotate Image", "Spiral Matrix", "Happy Number", "Pow(x, n)"],
+    "problemCount": 1
+  },
+  {
+    "id": "bit-manipulation",
+    "name": "Bit Manipulation",
+    "description": "Low-level binary operations. High performance and logic puzzles.",
+    "keyConcepts": ["XOR Tricks", "Counting Bits", "Reverse Bits", "Single Number"],
+    "problemCount": 3
+  }
 ]

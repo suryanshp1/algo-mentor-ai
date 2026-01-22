@@ -3,6 +3,7 @@
 ## Quick Start with Docker
 
 ### Prerequisites
+
 - Docker Desktop installed
 - Docker Compose installed
 - At least 8GB RAM available
@@ -57,16 +58,19 @@ exit
 ## Docker Commands
 
 ### Start Services
+
 ```bash
 docker-compose up
 ```
 
 ### Stop Services
+
 ```bash
 docker-compose down
 ```
 
 ### View Logs
+
 ```bash
 # All services
 docker-compose logs -f
@@ -78,11 +82,13 @@ docker-compose logs -f ollama
 ```
 
 ### Rebuild After Code Changes
+
 ```bash
 docker-compose up --build
 ```
 
 ### Clean Everything
+
 ```bash
 # Stop and remove containers, networks
 docker-compose down
@@ -99,16 +105,19 @@ docker-compose down --rmi all
 ## Service Details
 
 ### Frontend
+
 - **Port**: 3000
 - **Build**: Production Vite build
 - **Hot Reload**: Disabled in production
 
 ### Backend
+
 - **Port**: 8000
 - **Build**: TypeScript compiled to JavaScript
 - **Database**: SQLite in `/app/data` volume
 
 ### Ollama
+
 - **Port**: 11434
 - **Model**: qwen2.5-coder:7b (4GB)
 - **Volume**: Persistent model storage
@@ -137,16 +146,19 @@ PORT=8000
 ## Troubleshooting
 
 ### Ollama Model Not Found
+
 ```bash
 docker exec -it algo-mentor-ai-ollama-1 ollama pull qwen2.5-coder:7b
 ```
 
 ### Database Not Seeded
+
 ```bash
 docker exec -it algo-mentor-ai-backend-1 npm run db:setup
 ```
 
 ### Port Already in Use
+
 ```bash
 # Change ports in docker-compose.yml
 ports:
@@ -155,6 +167,7 @@ ports:
 ```
 
 ### Out of Memory
+
 ```bash
 # Increase Docker Desktop memory limit
 # Docker Desktop → Settings → Resources → Memory
@@ -162,6 +175,7 @@ ports:
 ```
 
 ### Backend Can't Connect to Ollama
+
 ```bash
 # Check if Ollama is running
 docker ps | grep ollama
@@ -178,19 +192,23 @@ docker-compose restart ollama
 ## Production Deployment
 
 ### Using Docker Swarm
+
 ```bash
 docker swarm init
 docker stack deploy -c docker-compose.yml algomentor
 ```
 
 ### Using Kubernetes
+
 Convert docker-compose.yml to Kubernetes manifests:
+
 ```bash
 kompose convert
 kubectl apply -f .
 ```
 
 ### Cloud Deployment
+
 - **AWS**: ECS with Fargate
 - **GCP**: Cloud Run
 - **Azure**: Container Instances
@@ -200,16 +218,20 @@ kubectl apply -f .
 ## Performance Optimization
 
 ### 1. Multi-stage Builds
+
 Already implemented in Dockerfiles
 
 ### 2. Layer Caching
+
 ```bash
 # Use BuildKit for better caching
 DOCKER_BUILDKIT=1 docker-compose build
 ```
 
 ### 3. Resource Limits
+
 Add to docker-compose.yml:
+
 ```yaml
 deploy:
   resources:
@@ -236,6 +258,7 @@ deploy:
 ## Monitoring
 
 ### Health Checks
+
 ```bash
 # Backend health
 curl http://localhost:8000/health
@@ -245,11 +268,13 @@ curl http://localhost:11434/api/tags
 ```
 
 ### Container Stats
+
 ```bash
 docker stats
 ```
 
 ### Logs
+
 ```bash
 # Follow all logs
 docker-compose logs -f
@@ -263,17 +288,20 @@ docker-compose logs --tail=100
 ## Backup and Restore
 
 ### Backup Database
+
 ```bash
 docker cp algo-mentor-ai-backend-1:/app/data/algomentor.db ./backup.db
 ```
 
 ### Restore Database
+
 ```bash
 docker cp ./backup.db algo-mentor-ai-backend-1:/app/data/algomentor.db
 docker-compose restart backend
 ```
 
 ### Backup Ollama Models
+
 ```bash
 docker run --rm -v algo-mentor-ai_ollama-data:/data -v $(pwd):/backup alpine tar czf /backup/ollama-backup.tar.gz /data
 ```
@@ -283,12 +311,14 @@ docker run --rm -v algo-mentor-ai_ollama-data:/data -v $(pwd):/backup alpine tar
 ## Development vs Production
 
 ### Development (Current Setup)
+
 - Hot reload enabled
 - Source code mounted as volumes
 - Debug logging
 - Development dependencies
 
 ### Production (Recommended)
+
 - Built images only
 - No volume mounts
 - Production logging

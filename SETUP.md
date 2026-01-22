@@ -111,17 +111,20 @@ algo-mentor-ai/
 ## Testing the Application
 
 ### 1. Test Home Page
+
 - Visit http://localhost:5173
 - You should see the hero section with animations
 - Click "Get Started" → goes to Explorer
 
 ### 2. Test Explorer Page
+
 - Browse 10 curated problems
 - Filter by pattern (e.g., "Arrays & Hashing")
 - Filter by difficulty (Easy, Medium, Hard)
 - Search for problems
 
 ### 3. Test Problem Detail Page
+
 - Click on any problem card
 - View problem description, examples, hints
 - Click "Generate Solution"
@@ -149,6 +152,7 @@ curl http://localhost:8000/api/problems/two-sum
 ## Troubleshooting
 
 ### Ollama not connecting
+
 ```bash
 # Check if Ollama is running
 curl http://localhost:11434
@@ -162,6 +166,7 @@ ollama list
 ```
 
 ### Database issues
+
 ```bash
 # Re-seed database
 cd backend
@@ -170,6 +175,7 @@ npm run db:setup       # Re-seed
 ```
 
 ### Port already in use
+
 ```bash
 # Frontend (5173)
 lsof -ti:5173 | xargs kill -9
@@ -185,6 +191,7 @@ lsof -ti:8000 | xargs kill -9
 1. Get API key from https://platform.openai.com/api-keys
 
 2. Update `backend/.env`:
+
 ```env
 AI_PROVIDER=openai
 OPENAI_API_KEY=sk-your-key-here
@@ -210,6 +217,7 @@ docker-compose up
 ## What's Working
 
 ✅ **Backend (100%)**
+
 - Express API with TypeScript
 - 4 LangGraph AI Agents
 - Dual AI provider (Ollama + OpenAI)
@@ -217,6 +225,7 @@ docker-compose up
 - REST API endpoints
 
 ✅ **Frontend (75%)**
+
 - Home page with animations
 - Explorer page with filters & search
 - Problem detail page with AI solution generation
@@ -224,6 +233,7 @@ docker-compose up
 - Responsive layout
 
 ⚠️ **Not Yet Implemented**
+
 - Monaco Editor (code playground)
 - Mermaid visualization renderer
 - Chat interface UI
